@@ -12,6 +12,7 @@ Some plugins draw their own admin screens instead of using core's markup. Dark A
 | --- | --- |
 | [Formidable Forms](https://wordpress.org/plugins/formidable/) (Lite, Pro and the Views add-on) | Lite 7.1.1, Pro 7.1.1, Views 5.13 |
 | [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/) (free and PRO) | free 6.8.12, PRO 6.8.12 |
+| [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/) | 28.9 |
 
 Support covers the latest release of each plugin, and only that release. If a supported plugin looks wrong, first update it to its latest version. If it still looks wrong, it changed after I tested it. Open an issue with a screenshot, and in the meantime turn its styling off:
 

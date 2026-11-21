@@ -57,6 +57,10 @@ final class Integrations {
 			$integrations['advanced-custom-fields'] = 'Advanced Custom Fields';
 		}
 
+		if ( defined( 'WPSEO_VERSION' ) ) {
+			$integrations['wordpress-seo'] = 'Yoast SEO';
+		}
+
 		/**
 		 * Filters the plugin integrations Dark Admin Mode loads. Remove a slug to turn that
 		 * integration off for every user on the site.
