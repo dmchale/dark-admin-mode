@@ -65,6 +65,10 @@ final class Integrations {
 			$integrations['disable-comments'] = 'Disable Comments';
 		}
 
+		if ( defined( 'NFW_ENGINE_VERSION' ) ) {
+			$integrations['ninjafirewall'] = 'NinjaFirewall (WP Edition)';
+		}
+
 		/**
 		 * Filters the plugin integrations Dark Admin Mode loads. Remove a slug to turn that
 		 * integration off for every user on the site.

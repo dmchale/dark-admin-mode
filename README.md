@@ -14,6 +14,7 @@ Some plugins draw their own admin screens instead of using core's markup. Dark A
 | [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/) (free and PRO) | free 6.8.12, PRO 6.8.12 |
 | [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/) | 28.9 |
 | [Disable Comments](https://wordpress.org/plugins/disable-comments/) | 2.9.2 |
+| [NinjaFirewall (WP Edition)](https://wordpress.org/plugins/ninjafirewall/) | 4.10.1 |
 
 Support covers the latest release of each plugin, and only that release. If a supported plugin looks wrong, first update it to its latest version. If it still looks wrong, it changed after I tested it. Open an issue with a screenshot, and in the meantime turn its styling off:
 

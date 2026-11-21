@@ -1,0 +1,48 @@
+/* Dark Admin Mode: NinjaFirewall (WP Edition). Loaded only for users on the scheme who keep this integration on. NinjaFirewall's
+   screens are mostly core markup; its own stylesheet adds light toggles, notices and table rows. The first section remaps that
+   palette rule by rule (generated from static/ninjafirewall.css, in its order), scoped to NinjaFirewall's screens by body class.
+   Its yellow help tooltips stay as drawn. */
+
+/* == NinjaFirewall palette, remapped == */
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .wpplus,
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) #TB_window img#TB_Image {border-color:#4a4a4a}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) #TB_window,
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) #TB_title {background-color:#3c3c3c !important}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-progress,
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-progress::-webkit-progress-bar {background-color:#3c3c3c}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-progress::-webkit-progress-value,
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-progress::-moz-progress-bar {background-color:#1CA2E2}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-table {border-color:#4a4a4a}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-danger {color:#dc7876}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-success {color:#619d61}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) div.f-sub {background-color:var(--dark-admin-panel);border-color:#4a4a4a}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) div.nfw-sub {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) tr.f-grey {background-color:var(--dark-admin-raised)}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) tr.f-white {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch + .tgl-info,
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch + .tgl-green {color:var(--dark-admin-text);background-color:#3c3c3c;border-color:#4a4a4a}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch + .tgl-danger {background-color:#dc3545;border-color:#BF3441}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch + .tgl-warning {color:var(--dark-admin-text);background-color:#3c3c3c;border-color:#4a4a4a}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch:checked + .tgl-info {color:var(--dark-admin-text);background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch:checked + .tgl-green {background-color:#28A745;border-color:#418952}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch:checked + .tgl-danger {background-color:#28a745;border-color:#418952}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .tgl-switch:checked + .tgl-warning {background-color:#dc3545;border-color:#BF3441}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-notice {border-color:#4a4a4a;background-color:var(--dark-admin-panel);border-left-color:#3a3a3a}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-notice-orange {border-left-color:#ffb900}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-notice-red {border-left-color:#dc3232}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-notice-green {border-left-color:#46b450}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .nfw-notice-blue {border-left-color:#00a0d2}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .ninjafirewall-tip {color:#e27274}
+
+/* == Hand-written fixes == */
+
+/* Highlighted settings rows (whitelist, brute-force protection, auto-update) carry an inline light grey. */
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) tr[style*="#F9F9F9" i] {background-color:var(--dark-admin-raised) !important;border-color:var(--dark-admin-border) !important}
+/* Text colored inline or with <font color>: the "Help" hint, required-field asterisks, the WP+ page intro and its WP+ mark. */
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) span.description {color:var(--dark-admin-muted) !important}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) font[color="red" i] {color:#ff8a80}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) .about-text {color:var(--dark-admin-muted)}
+body.wp-admin:is(.toplevel_page_NinjaFirewall,[class*="ninjafirewall_page_"]) font[color="#21759B" i] {color:var(--dark-admin-link)}
+
+/* Dashboard widget (any screen with the widget, so not scoped by body class): the threat bars' light track is a bgcolor attribute. */
+body.wp-admin #nfw_dashboard_welcome table[bgcolor="#DFDFDF" i] {background-color:#3c3c3c}
