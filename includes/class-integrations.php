@@ -73,6 +73,10 @@ final class Integrations {
 			$integrations['ninjascanner'] = 'NinjaScanner';
 		}
 
+		if ( defined( 'WORDFENCE_VERSION' ) ) {
+			$integrations['wordfence'] = 'Wordfence Security';
+		}
+
 		/**
 		 * Filters the plugin integrations Dark Admin Mode loads. Remove a slug to turn that
 		 * integration off for every user on the site.

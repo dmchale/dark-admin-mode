@@ -91,7 +91,7 @@ html, body.wp-admin, #wpwrap, #wpcontent, #wpbody {background:var(--dark-admin-b
 .wp-admin .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus) {color:var(--dark-admin-text)}
 /* Core's legacy notice markup (div.error / div.updated without .notice) gets its own near-black paragraph color. */
 .wp-admin :is(.notice,div.error,div.updated) p {color:inherit}
-.wp-admin .notice a {color:var(--dark-admin-link)}
+.wp-admin :is(.notice,div.error,div.updated) a {color:var(--dark-admin-link)}
 .wp-admin .button.button-link-delete {color:#ff9999;border-color:#ff9999}
 .wp-admin #dashboard-widgets :is(.no-activity p,.community-events-footer,.event-info-inner,.event-city,.event-date,.event-time),.wp-admin .subsubsub a .count {color:var(--dark-admin-muted)}
 .wp-admin .community-events-location-edit {color:var(--dark-admin-link)}
@@ -190,6 +190,18 @@ html, body.wp-admin, #wpwrap, #wpcontent, #wpbody {background:var(--dark-admin-b
 .wp-admin .wp-color-result-text {background:var(--dark-admin-raised);border-left-color:var(--dark-admin-border);color:var(--dark-admin-text)}
 /* Publish box action bar on classic edit screens and plugin options pages. */
 .wp-admin #major-publishing-actions {background:var(--dark-admin-raised);border-top-color:var(--dark-admin-border)}
+/* Admin pointers (feature tours; plugins such as Wordfence use them). The arrow is two stacked borders: outer in the border color,
+   inner in the panel color. */
+.wp-admin .wp-pointer-content {background:var(--dark-admin-panel);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+.wp-admin .wp-pointer-top .wp-pointer-arrow,.wp-admin .wp-pointer-undefined .wp-pointer-arrow {border-bottom-color:var(--dark-admin-border)}
+.wp-admin .wp-pointer-top .wp-pointer-arrow-inner,.wp-admin .wp-pointer-undefined .wp-pointer-arrow-inner {border-bottom-color:var(--dark-admin-panel)}
+.wp-admin .wp-pointer-bottom .wp-pointer-arrow {border-top-color:var(--dark-admin-border)}
+.wp-admin .wp-pointer-bottom .wp-pointer-arrow-inner {border-top-color:var(--dark-admin-panel)}
+.wp-admin .wp-pointer-left .wp-pointer-arrow {border-right-color:var(--dark-admin-border)}
+.wp-admin .wp-pointer-left .wp-pointer-arrow-inner {border-right-color:var(--dark-admin-panel)}
+.wp-admin .wp-pointer-right .wp-pointer-arrow {border-left-color:var(--dark-admin-border)}
+.wp-admin .wp-pointer-right .wp-pointer-arrow-inner {border-left-color:var(--dark-admin-panel)}
+.wp-admin .wp-pointer-buttons {background:var(--dark-admin-raised)}
 .wp-admin :is(.upload-plugin,.upload-theme) .install-help {color:var(--dark-admin-muted)}
 .wp-admin .contextual-help-tabs .active,.wp-admin .contextual-help-tabs a:is(:hover,:focus) {background:var(--dark-admin-raised);color:var(--dark-admin-link)}
 .wp-admin .contextual-help-tabs .active a {color:var(--dark-admin-link)}

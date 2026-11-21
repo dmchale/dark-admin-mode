@@ -16,6 +16,7 @@ Some plugins draw their own admin screens instead of using core's markup. Dark A
 | [Disable Comments](https://wordpress.org/plugins/disable-comments/) | 2.9.2 |
 | [NinjaFirewall (WP Edition)](https://wordpress.org/plugins/ninjafirewall/) | 4.10.1 |
 | [NinjaScanner](https://wordpress.org/plugins/ninjascanner/) | 3.3.1 |
+| [Wordfence Security](https://wordpress.org/plugins/wordfence/) | 9.1.1 |
 
 Support covers the latest release of each plugin, and only that release. If a supported plugin looks wrong, first update it to its latest version. If it still looks wrong, it changed after I tested it. Open an issue with a screenshot, and in the meantime turn its styling off:
 
