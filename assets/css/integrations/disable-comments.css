@@ -1,0 +1,414 @@
+/* Dark Admin Mode: Disable Comments. Loaded after the plugin's own admin styles, only for users on the scheme who keep this
+   integration on. Its settings and Delete Comments screens hard-code a light palette (white cards on a #f4f6fc page, slate text)
+   with unscoped class names, so every rule here is limited to those two screens by their body classes. The first section remaps
+   the palette rule by rule (generated from the plugin's style.css, xspeed-tips.css and its copies of select2 and SweetAlert2, in that order): light backgrounds and
+   borders become the scheme's surfaces, slate text its text colors, and brand colors too dark for the panel are lightened. */
+
+/* == Disable Comments palette, remapped == */
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap {background-color:var(--dark-admin-panel);color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__primary {color:#9980f1 !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__danger {color:#ec6a76 !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__dark,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__black {color:var(--dark-admin-text) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__grey2 {color:var(--dark-admin-muted) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__linkedin {color:#4099c8 !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .color__instagram {color:#e96491 !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .background__white {background-color:var(--dark-admin-panel) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .background__grey {background-color:var(--dark-admin-bg) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__primary {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__danger {color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__dark,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__black {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__grey2 {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__linkedin {color:#4099c8}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .gradient__instagram {color:#e96491}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__primary {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__danger {color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__dark,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__black {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__grey2 {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__linkedin {color:#4099c8}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cloud__info__card__icon__instagram {color:#e96491}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__primary .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__primary .counter__card--icon:before {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__primary .counter__card--content .count__number {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__secondary .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__secondary .counter__card--icon:before {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__secondary .counter__card--content .count__number {color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__success .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__success .counter__card--icon:before {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__success .counter__card--content .count__number {color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__danger .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__danger .counter__card--icon:before {background-color:#e0061a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__danger .counter__card--content .count__number {color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__info .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__info .counter__card--icon:before {background-color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__info .counter__card--content .count__number {color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__dark .counter__card--content .count__number {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__white .counter__card--icon {color:var(--dark-admin-text);background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__white .counter__card--icon:before {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__black .counter__card--content .count__number {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__grey .counter__card--icon {color:var(--dark-admin-text);background-color:var(--dark-admin-bg)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__grey .counter__card--icon:before {background-color:var(--dark-admin-bg)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__grey2 .counter__card--content .count__number {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__twitter .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__twitter .counter__card--icon:before {background-color:#1da1f2}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__twitter .counter__card--content .count__number {color:#1da1f2}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__linkedin .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__linkedin .counter__card--icon:before {background-color:#0077b5}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__linkedin .counter__card--content .count__number {color:#4099c8}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__instagram .counter__card--icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__instagram .counter__card--icon:before {background-color:#e1306c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .counter__card__instagram .counter__card--content .count__number {color:#e96491}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .delete-comments-not-found .error-message {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-text__block,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-text__block__big__pad {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__primary:not(.hover__highlight) {background-color:#623cea;border-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__primary:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__primary:not(.hover__highlight) .icon {color:#9980f1;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__primary.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__primary.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__primary.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__primary:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__primary.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__primary:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__primary.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__primary.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__secondary:not(.hover__highlight) {background-color:#fa7d51;border-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__secondary:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__secondary:not(.hover__highlight) .icon {color:#fa7d51;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__secondary.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__secondary.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__secondary.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__secondary:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__secondary.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__secondary:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__secondary.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__secondary.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__success:not(.hover__highlight) {background-color:#05cb6b;border-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__success:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__success:not(.hover__highlight) .icon {color:#05cb6b;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__success.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__success.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__success.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__success:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__success.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__success:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__success.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__success.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__danger:not(.hover__highlight) {background-color:#e0061a;border-color:#e0061a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__danger:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__danger:not(.hover__highlight) .icon {color:#ec6a76;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__danger.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__danger.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__danger.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__danger:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__danger.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__danger:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__danger.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__danger.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__info:not(.hover__highlight) {background-color:#00b2fc;border-color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__info:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__info:not(.hover__highlight) .icon {color:#00b2fc;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__info.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__info.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__info.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__info:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__info.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__info:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__info.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__info.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__dark:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__dark:not(.hover__highlight) .icon {color:var(--dark-admin-text);background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__dark.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__dark.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__dark.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__dark:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__dark.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__dark:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__dark.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__dark.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__white:not(.hover__highlight) {background-color:var(--dark-admin-panel);color:#9980f1;border-color:#3a3a3a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__white:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__white:not(.hover__highlight) .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__white.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__white.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__white.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__white:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__white.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__white:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__white.active,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__white:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__white.active,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__white:hover {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__white.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__white.hover__highlight:hover .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__black:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__black:not(.hover__highlight) .icon {color:var(--dark-admin-text);background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__black.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__black.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__black.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__black:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__black.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__black:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__black.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__black.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey:not(.hover__highlight) {background-color:var(--dark-admin-bg);color:#9980f1;border-color:#3a3a3a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey:not(.hover__highlight) .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey.active,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey.active,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey:hover {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey.hover__highlight:hover .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey2:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey2:not(.hover__highlight) .icon {color:var(--dark-admin-muted);background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey2.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__grey2.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey2.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey2:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey2.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey2:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__grey2.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__grey2.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__twitter:not(.hover__highlight) {background-color:#1da1f2;border-color:#1da1f2}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__twitter:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__twitter:not(.hover__highlight) .icon {color:#1da1f2;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__twitter.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__twitter.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__twitter.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__twitter:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__twitter.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__twitter:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__twitter.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__twitter.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#1da1f2}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__linkedin:not(.hover__highlight) {background-color:#0077b5;border-color:#0077b5}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__linkedin:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__linkedin:not(.hover__highlight) .icon {color:#4099c8;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__linkedin.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__linkedin.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__linkedin.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__linkedin:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__linkedin.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__linkedin:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__linkedin.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__linkedin.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#4099c8}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__instagram:not(.hover__highlight) {background-color:#e1306c;border-color:#e1306c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__instagram:not(.hover__highlight):disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__instagram:not(.hover__highlight) .icon {color:#e96491;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__instagram.hover__highlight {color:#9980f1}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button__instagram.hover__highlight .icon {background-color:#623cea}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__instagram.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__instagram:hover:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__instagram.active:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__instagram:hover:disabled {background-color:#fa7d51}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) a.button__instagram.hover__highlight:hover .icon,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) button.button__instagram.hover__highlight:hover .icon {background-color:var(--dark-admin-panel);color:#e96491}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button {color:var(--dark-admin-muted);background-color:var(--dark-admin-bg)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button:focus {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button:not(.button__success):not(.button__delete) {border-color:#4a4a4a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button:not(.button__success):not(.button__delete):hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button:not(.button__success):not(.button__delete):focus {border-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__delete {background-color:#e0061a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__delete:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__delete:focus {background-color:rgb(255, 0, 0)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__success {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__success:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__success:focus {background-color:rgba(5, 203, 107, 0.9)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__success.button__fade:disabled,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .button__success.button__fade[disabled] {background-color:#05cb6b !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .cancelButton {color:var(--dark-admin-muted) !important;background-color:var(--dark-admin-bg) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__alert .alert__content p {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__alert .alert__content a.wpinsights-disable-comments-collect {color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap #theme_scan_result .notice,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap #delete_preview_result .notice,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap #import_dc_settings_result .notice {border-color:#4a4a4a;background-color:var(--dark-admin-panel);color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .delete-preview-heading {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .delete-preview-comments li {border-bottom-color:#4a4a4a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .delete-preview-comments .delete-preview-author {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .delete-preview-comments .delete-preview-meta,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .delete-preview-comments .delete-preview-excerpt {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .section__header h2 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__nav__wrap {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__nav__wrap .plugin__version,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__nav__wrap .disable__comment__nav .disable__comment__nav__item .disable__comment__nav__link {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__nav__wrap .disable__comment__nav .disable__comment__nav__item .disable__comment__nav__link.active {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__nav__wrap .disable__comment__nav .disable__comment__nav__item .disable__comment__nav__link.active:before {background-color:#e0061a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .title {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .subtitle {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .subtitle .danger {color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .radio-style input[type=radio]:checked ~ label .icon {border-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .radio-style label {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .radio-style label .icon:after {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .checkbox-style input[type=checkbox]:checked ~ label .icon {border-color:#00b2fc;background-color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .checkbox-style label {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .dissable__switch__item input:checked ~ label {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .dissable__switch__item input:checked ~ label .switch {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .dissable__switch__item label {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .dissable__switch__item label .switch:before {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .disable_option h3 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .disable_option .delete__feedback .delete__feedback__item a,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .disable_option .disable__option__description {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .disable_option .disable__option__description .danger {color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .total-comments,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__comment__option .comments-count .disable__option__description,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .paginationjs-pages ul li a {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .paginationjs-pages ul li a:hover {color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .paginationjs-pages ul li.disabled a:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .has-pagination.disabled .paginationjs-pages li a:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .nothing-found p {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable__switch .avatar__status label {color:var(--dark-admin-muted) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-item__card {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-item__card .card__content h3 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-item__card .card__content p {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-tutorials h3 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-tutorials .tutorial__list .tutorial__item .icon {background-color:var(--dark-admin-bg)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-tutorials .tutorial__list .tutorial__item .icon svg path {fill:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-tutorials .tutorial__list .tutorial__item h4 {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-tutorials .tutorial__list .tutorial__item:hover .icon svg path {fill:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-tutorials .tutorial__list .tutorial__item:hover h4 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .blog__post {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .blog__post .thumb .play__btn {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .blog__post .thumb .play__btn span {border-left-color:#3a3a3a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .blog__post .blog__post__content h4 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .footer__content .footer__nav ul li a {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__setup__nav .quick__setup__item:not(:last-child):before {background-color:#3c3c3c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__setup__nav .quick__setup__item .quick__setup__link {color:var(--dark-admin-text);background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__setup__nav .quick__setup__item.active:not(:last-child):before,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__setup__nav .quick__setup__item.active .quick__setup__link {background-color:#e10619}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .quick__setup__item__header h2 {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .quick__setup__item__header p {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .dc-video__area .play__btn {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .dc-video__area .play__btn span {border-left-color:#3a3a3a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .dc-form__group input:checked ~ label:before {border-color:#00b2fc;background-color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .dc-form__group label {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option.dc-text__block {background-color:var(--dark-admin-bg)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option input[type=radio]:checked ~ label:before {border-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option input[type=radio] ~ label {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option input[type=radio] ~ label:after {background-color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option input[type=radio] ~ label span {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option .disable__checklist .disable__checklist__item input:checked ~ label:before {border-color:#00b2fc;background-color:#00b2fc}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option .disable__checklist .disable__checklist__item label,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option .disable__option__description {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .disable_option .disable__option__description .danger {color:#ec6a76}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .doc__button__wrap .doc__button {color:var(--dark-admin-text);border-color:#e10619}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item .doc__button__wrap .doc__button:hover {background-color:#e10619}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-quick__step__item #whatWeCollect {color:#05cb6b}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .select2-container--default .select2-search--inline .select2-search__field::-webkit-input-placeholder,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .select2-container--default .select2-search--inline .select2-search__field::-moz-placeholder,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .select2-container--default .select2-search--inline .select2-search__field:-ms-input-placeholder,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .select2-container--default .select2-search--inline .select2-search__field:-moz-placeholder {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .blocked-attempts-list li {border-bottom-color:#4a4a4a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .blocked-attempts-list .blocked-attempts-label {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .blocked-attempts-list .blocked-attempts-count {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option #conditional_rules_fields > .mb10 > label:not(.visually-hidden),
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .disable__option__description,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .radio-option .description {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .form-field input[type=text]:focus {border-color:#007cba}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .custom-types-input {background-color:var(--dark-admin-raised)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .allowed-comment-types-wrapper .checkbox-item label {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .button__delete {background-color:#d63638;border-color:#d63638}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .delete-comments-not-found {border-left-color:#d63638;background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .dc-portability__group-label {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .dc-portability__file-button {background-color:var(--dark-admin-bg);color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .dc-portability__file-name {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .dc-portability__action:disabled {background-color:var(--dark-admin-bg) !important;color:var(--dark-admin-muted) !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disable_option .dc-portability__hint {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-card {background-color:var(--dark-admin-panel);border-top-color:#0f8a7a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-card--active {border-top-color:#4a4a4a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card--active p {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__title {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__body {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__context {color:var(--dark-admin-text);background-color:#3c3c3c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__context a,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-tip a,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap a.dc-xspeed-footer-link {color:#4b9b91}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap a.dc-xspeed-btn--solid {background-color:#0f8a7a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap a.dc-xspeed-btn--solid:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap a.dc-xspeed-btn--solid:focus {background-color:#0c7365}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__about {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__about a {color:#4b9b91}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card > p.dc-xspeed-card__foot {border-top-color:#4a4a4a;background-color:var(--dark-admin-raised);color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-card__foot svg {color:#3fa195}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__foot strong {color:#6d9d97}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-tip__close {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-tip__close:hover {background-color:var(--dark-admin-raised);color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-tip {background-color:#3c3c3c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-tip__dot {background-color:#0f8a7a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-tip__text {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .dc-xspeed-card__icon {background-color:#3c3c3c;color:#3fa195}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .disablecommentswrap .dc-xspeed-card__note {color:#ad8c4d}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-dropdown {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-close-mask {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--single {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--single .select2-selection__rendered {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--single .select2-selection__placeholder {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default.select2-container--disabled .select2-selection--single {background-color:#3c3c3c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--multiple {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--multiple .select2-selection__choice {background-color:#3c3c3c;border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {border-right-color:var(--dark-admin-border);color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:focus {background-color:#3c3c3c;color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default[dir="rtl"] .select2-selection--multiple .select2-selection__choice__remove {border-left-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default.select2-container--disabled .select2-selection--multiple {background-color:#3c3c3c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-search--dropdown .select2-search__field {border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-results__option--disabled {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-results__option--selected {background-color:#3c3c3c}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {background-color:#5897fb}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--single {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--single:focus {border-color:#5897fb}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--single .select2-selection__rendered {color:var(--dark-admin-text)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--single .select2-selection__placeholder {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--single .select2-selection__arrow {background-color:#3c3c3c;border-left-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic[dir="rtl"] .select2-selection--single .select2-selection__arrow {border-right-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic.select2-container--open .select2-selection--single {border-color:#5897fb}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--multiple {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--multiple:focus {border-color:#5897fb}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--multiple .select2-selection__choice {background-color:#3c3c3c;border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--multiple .select2-selection__choice__remove,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-selection--multiple .select2-selection__choice__remove:hover {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic.select2-container--open .select2-selection--multiple {border-color:#5897fb}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-search--dropdown .select2-search__field {border-color:var(--dark-admin-border)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-dropdown {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic .select2-results__option--highlighted.select2-results__option--selectable {background-color:#3875d7}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .select2-container--classic.select2-container--open .select2-dropdown {border-color:#5897fb}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-popup.swal2-toast {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-popup.swal2-toast .swal2-success {border-color:#a5dc86}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-popup {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-title {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-footer {border-top-color:#3a3a3a;color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-content {color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-file,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-input,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-textarea {border-color:#4a4a4a}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-file.swal2-inputerror,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-input.swal2-inputerror,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-textarea.swal2-inputerror {border-color:#f27474 !important}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-file:focus,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-input:focus,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-textarea:focus {border-color:#b4dbed}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-range,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-checkbox,
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-radio {background-color:var(--dark-admin-panel)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-validation-message {background-color:#3c3c3c;color:var(--dark-admin-muted)}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-validation-message::before {background-color:#f27474}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-error {border-color:#f27474;color:#f27474}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-error [class^=swal2-x-mark-line] {background-color:#f27474}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-warning {border-color:#facea8;color:#f8bb86}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-info {border-color:#9de0f6;color:#3fc3ee}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-question {border-color:#4a4a4a;color:#87adbd}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-success {border-color:#a5dc86;color:#a5dc86}
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .swal2-icon.swal2-success [class^=swal2-success-line] {background-color:#a5dc86}
+
+/* == Hand-written fixes == */
+
+/* Filled buttons keep white text (their base .button rule sets a slate text color that the remap turns grey). */
+body.wp-admin:is(.settings_page_disable_comments_settings,.tools_page_disable_comments_tools) .button:is(.button__success,.button__delete) {color:#fff}

@@ -61,6 +61,10 @@ final class Integrations {
 			$integrations['wordpress-seo'] = 'Yoast SEO';
 		}
 
+		if ( class_exists( 'Disable_Comments' ) ) {
+			$integrations['disable-comments'] = 'Disable Comments';
+		}
+
 		/**
 		 * Filters the plugin integrations Dark Admin Mode loads. Remove a slug to turn that
 		 * integration off for every user on the site.
