@@ -22,7 +22,7 @@ It styles core admin surfaces: dashboard, list tables, forms, settings, Site Hea
 * Updates come from the plugin's GitHub Releases, shown in Dashboard → Updates like any other plugin. That check is the only external request it makes.
 * Deactivating gives everyone still using it their previous scheme back (on multisite, when network-deactivated).
 
-Supported plugins get their own styling too: currently Formidable Forms (Lite, Pro and the Views add-on), Advanced Custom Fields (free and PRO), Yoast SEO, Disable Comments and NinjaFirewall (WP Edition). Each is on by default, and anyone can turn it off for themselves under Users → Profile → Dark Admin Mode plugin styles. Only the latest release of a supported plugin is supported.
+Supported plugins get their own styling too: currently Formidable Forms (Lite, Pro and the Views add-on), Advanced Custom Fields (free and PRO), Yoast SEO, Disable Comments, NinjaFirewall (WP Edition) and NinjaScanner. Each is on by default, and anyone can turn it off for themselves under Users → Profile → Dark Admin Mode plugin styles. Only the latest release of a supported plugin is supported.
 
 Not styled: the block editor's content canvas, the public site, front-end previews inside supported plugins, and screens of other plugins that bring their own styling.
 

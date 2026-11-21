@@ -69,6 +69,10 @@ final class Integrations {
 			$integrations['ninjafirewall'] = 'NinjaFirewall (WP Edition)';
 		}
 
+		if ( defined( 'NSCAN_VERSION' ) ) {
+			$integrations['ninjascanner'] = 'NinjaScanner';
+		}
+
 		/**
 		 * Filters the plugin integrations Dark Admin Mode loads. Remove a slug to turn that
 		 * integration off for every user on the site.

@@ -1,0 +1,20 @@
+/* Dark Admin Mode: NinjaScanner. Loaded only for users on the scheme who keep this integration on. NinjaScanner's screens are
+   mostly core markup; its stylesheet adds light rows to the scan report and settings. The first section remaps them (generated
+   from static/ninjascanner.css), scoped to NinjaScanner's screen by body class. */
+
+/* == NinjaScanner palette, remapped == */
+body.wp-admin.toplevel_page_NinjaScanner .ns-grey-file-icon {color:var(--dark-admin-muted)}
+body.wp-admin.toplevel_page_NinjaScanner tr.ns-grey {background-color:var(--dark-admin-raised)}
+body.wp-admin.toplevel_page_NinjaScanner tr.ns-white,
+body.wp-admin.toplevel_page_NinjaScanner div.ns-sub,
+body.wp-admin.toplevel_page_NinjaScanner div.nsf-sub {background-color:var(--dark-admin-panel)}
+body.wp-admin.toplevel_page_NinjaScanner tr.nsf-grey {background-color:var(--dark-admin-raised)}
+body.wp-admin.toplevel_page_NinjaScanner tr.nsf-white {background-color:var(--dark-admin-panel)}
+
+/* == Hand-written fixes == */
+
+/* "File info" panel under a report row: an inline light grey table. */
+body.wp-admin.toplevel_page_NinjaScanner [id^="file-info-"] > table {background-color:var(--dark-admin-raised) !important;border-color:var(--dark-admin-border) !important}
+/* Text colored inline or with <font color>: the "Help" hint and "Premium only" marks. */
+body.wp-admin.toplevel_page_NinjaScanner span.description {color:var(--dark-admin-muted) !important}
+body.wp-admin.toplevel_page_NinjaScanner font[color] {color:#ff8a80}
