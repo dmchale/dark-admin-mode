@@ -11,13 +11,14 @@ Some plugins draw their own admin screens instead of using core's markup. Dark A
 | Plugin | Tested version |
 | --- | --- |
 | [Formidable Forms](https://wordpress.org/plugins/formidable/) (Lite, Pro and the Views add-on) | Lite 7.1.1, Pro 7.1.1, Views 5.13 |
+| [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/) (free and PRO) | free 6.8.12, PRO 6.8.12 |
 
 Support covers the latest release of each plugin, and only that release. If a supported plugin looks wrong, first update it to its latest version. If it still looks wrong, it changed after I tested it. Open an issue with a screenshot, and in the meantime turn its styling off:
 
 * **For yourself:** Users → Profile → *Dark Admin Mode plugin styles*. Every supported plugin is on by default; untick one to leave its screens as the plugin draws them.
 * **For the whole site:** remove its slug with the `dark_admin_mode_integrations` filter, e.g. `add_filter( 'dark_admin_mode_integrations', fn( $i ) => array_diff_key( $i, [ 'formidable' => true ] ) );`
 
-Previews of your site's front end, such as Formidable's Styles preview and the Views editor canvas, are left as the plugin draws them.
+Previews of your site's front end, such as Formidable's Styles preview and the Views editor canvas, are left as the plugin draws them, and so is the content area of the classic editor (like the block editor's canvas, it shows your theme's editor styles).
 
 ### Requesting a plugin
 

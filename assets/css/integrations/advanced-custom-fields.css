@@ -1,0 +1,341 @@
+/* Dark Admin Mode: Advanced Custom Fields (free and PRO). Loaded after ACF's own admin styles, only for users on the scheme who keep this
+   integration on. ACF hard-codes a light palette (white cards, #f9fafb headers, #344054/#667085 text, #0783be blue), so surfaces are
+   overridden rule by rule. Its branded navy toolbar is already dark and stays as ACF draws it. Selectors start with body.wp-admin (or
+   carry ACF's own IDs) so they win on specificity, not load order. */
+
+/* Settings screen (ACF > Settings): a React app on ACF's design-system tokens. ACF ships a dark theme for it but pins the app to
+   data-bds-theme="light"; these are ACF's dark values, with our neutral surfaces, text and borders swapped in. Popovers are portaled to
+   <body> with the same attribute, so the selector covers them too. */
+body.wp-admin [data-bds-theme] {
+    color-scheme: dark;
+    --bg-body: var(--dark-admin-bg);
+    --bg-blend: var(--color-white-alpha-030);
+    --bg-primary: var(--dark-admin-panel);
+    --bg-primary_hover: var(--dark-admin-raised);
+    --bg-secondary: var(--dark-admin-raised);
+    --bg-secondary_hover: #3d3d3d;
+    --bg-accent: #2271b1;
+    --bg-accent_hover: #135e96;
+    --bg-accent-strong: var(--color-blue-11);
+    --bg-accent-subtle: #24313e;
+    --bg-accent-subtle_hover: #2b3a4a;
+    --bg-action-primary: var(--color-teal-7);
+    --bg-action-primary_hover: var(--color-teal-8);
+    --bg-action-primary_active: var(--color-teal-9);
+    --bg-positive: var(--color-green-7);
+    --bg-positive_hover: var(--color-green-8);
+    --bg-positive-subtle: var(--color-green-10);
+    --bg-positive-subtle_hover: var(--color-green-9);
+    --bg-warning: var(--color-orange-7);
+    --bg-warning_hover: var(--color-orange-8);
+    --bg-warning-subtle: var(--color-orange-10);
+    --bg-warning-subtle_hover: var(--color-orange-9);
+    --bg-negative: var(--color-red-7);
+    --bg-negative_hover: var(--color-red-8);
+    --bg-negative-subtle: var(--color-red-10);
+    --bg-negative-subtle_hover: var(--color-red-9);
+    --bg-info: var(--color-blue-1);
+    --bg-info_hover: var(--color-blue-2);
+    --bg-info-subtle: #24313e;
+    --bg-info-subtle_hover: #2b3a4a;
+    --bg-neutral: var(--dark-admin-raised);
+    --bg-neutral_hover: #3d3d3d;
+    --bg-neutral-subtle: var(--dark-admin-bg);
+    --bg-neutral-subtle_hover: var(--dark-admin-panel);
+    --bg-inverse: var(--color-gray-3);
+    --bg-inverse_hover: var(--color-gray-2);
+    --bg-overlay: var(--color-black-alpha-700);
+    --bg-overlay-inverse: var(--color-white-alpha-700);
+    --bg-control-active: #2271b1;
+    --bg-control-active_hover: #135e96;
+    --bg-control-inactive: #5c5c5c;
+    --bg-control-inactive_hover: #6b6b6b;
+    --bg-disabled: var(--dark-admin-raised);
+    --text-primary: var(--dark-admin-text);
+    --text-primary_hover: #fff;
+    --text-secondary: var(--dark-admin-muted);
+    --text-secondary_hover: var(--dark-admin-text);
+    --text-tertiary: var(--dark-admin-muted);
+    --text-tertiary_hover: var(--dark-admin-text);
+    --text-accent: var(--dark-admin-link);
+    --text-accent_hover: #c2e1ff;
+    --text-action: var(--color-teal-7);
+    --text-action_hover: var(--color-teal-8);
+    --text-action_active: var(--color-teal-9);
+    --text-positive: var(--color-green-4);
+    --text-positive_hover: var(--color-green-3);
+    --text-warning: var(--color-orange-4);
+    --text-warning_hover: var(--color-orange-3);
+    --text-negative: var(--color-red-4);
+    --text-negative_hover: var(--color-red-3);
+    --text-info: var(--dark-admin-link);
+    --text-info_hover: #c2e1ff;
+    --text-inverse: var(--color-gray-14);
+    --text-inverse_hover: var(--color-gray-12);
+    --text-on-color: #fff;
+    --text-placeholder: var(--dark-admin-muted);
+    --text-disabled: #8f8f8f;
+    --fg-primary: var(--dark-admin-text);
+    --fg-primary_hover: #fff;
+    --fg-secondary: var(--dark-admin-muted);
+    --fg-secondary_hover: var(--dark-admin-text);
+    --fg-tertiary: var(--dark-admin-muted);
+    --fg-tertiary_hover: var(--dark-admin-text);
+    --fg-quaternary: #8f8f8f;
+    --fg-quaternary_hover: var(--dark-admin-muted);
+    --fg-accent: var(--dark-admin-link);
+    --fg-accent_hover: #c2e1ff;
+    --fg-action-primary: var(--dark-admin-link);
+    --fg-action-primary_hover: #c2e1ff;
+    --fg-action-primary_active: #c2e1ff;
+    --fg-action-secondary: var(--dark-admin-muted);
+    --fg-action-secondary_hover: var(--dark-admin-text);
+    --fg-action-secondary_active: var(--dark-admin-text);
+    --fg-action-tertiary: var(--dark-admin-muted);
+    --fg-action-tertiary_hover: var(--dark-admin-text);
+    --fg-action-tertiary_active: var(--dark-admin-text);
+    --fg-positive: var(--color-green-6);
+    --fg-positive_hover: var(--color-green-5);
+    --fg-warning: var(--color-orange-6);
+    --fg-warning_hover: var(--color-orange-5);
+    --fg-negative: var(--color-red-5);
+    --fg-negative_hover: var(--color-red-4);
+    --fg-info: var(--dark-admin-link);
+    --fg-info_hover: #c2e1ff;
+    --fg-inverse: var(--color-gray-14);
+    --fg-inverse_hover: var(--color-gray-12);
+    --fg-on-color: #fff;
+    --fg-disabled: #8f8f8f;
+    --border-primary: var(--dark-admin-border);
+    --border-subtle: #4f4f4f;
+    --border-faint: #3a3a3a;
+    --border-strong: var(--dark-admin-muted);
+    --border-accent: var(--dark-admin-link);
+    --border-accent-subtle: #3b5a78;
+    --border-positive: var(--color-green-6);
+    --border-positive-subtle: var(--color-green-9);
+    --border-warning: var(--color-orange-6);
+    --border-warning-subtle: var(--color-orange-9);
+    --border-negative: var(--color-red-6);
+    --border-negative-subtle: var(--color-red-9);
+    --border-info: var(--dark-admin-link);
+    --border-info-subtle: #3b5a78;
+    --border-blend: var(--color-white-alpha-100);
+    --border-disabled: #4f4f4f;
+    --focus-accent: #3b5a78;
+    --focus-neutral: #5c5c5c;
+    --focus-positive: var(--color-green-8);
+    --focus-warning: var(--color-orange-8);
+    --focus-negative: var(--color-red-8);
+    --focus-info: #3b5a78;
+    --shadow-1: var(--color-black-alpha-030);
+    --shadow-2: var(--color-black-alpha-050);
+    --shadow-3: var(--color-black-alpha-080);
+    --shadow-4: var(--color-black-alpha-100);
+    --shadow-5: var(--color-black-alpha-150);
+    --shadow-6: var(--color-black-alpha-200);
+    --shadow-stroke: var(--color-white-alpha-150);
+}
+
+/* Header bar under the toolbar (page title, Add New / Save Changes). */
+body.wp-admin .acf-headerbar {background-color:var(--dark-admin-panel);border-bottom-color:var(--dark-admin-border)}
+body.wp-admin .acf-page-title {color:var(--dark-admin-text)}
+body.wp-admin .acf-headerbar .acf-headerbar-actions .disabled,
+body.wp-admin :is(.acf-btn:disabled,.acf-btn.disabled) {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border);color:#8f8f8f}
+/* The Options Pages preview (free) forces its disabled buttons light with !important. */
+body.wp-admin.acf-options-preview .disabled,body.wp-admin .acf-no-options-pages-wrapper .disabled {background-color:var(--dark-admin-raised) !important;border-color:var(--dark-admin-border);color:#8f8f8f !important}
+
+/* Links and buttons (ACF marks button text colors !important): ACF's blue is too dark for text on dark; fills with white text take core's dark-scheme blue. */
+body.wp-admin.acf-admin-page a:where(:not([data-bds-theme] *)),
+body.wp-admin.acf-admin-page .button:not(.button-primary) {color:var(--dark-admin-link)}
+body.wp-admin :is(.acf-btn.acf-btn-secondary,.acf-btn.acf-btn-tertiary,.acf-flexible-content>.acf-actions.acf-fc-top-actions .acf-btn-clear) {color:var(--dark-admin-link) !important}
+body.wp-admin.acf-admin-page .button:not(.button-primary),
+body.wp-admin .acf-btn.acf-btn-secondary {border-color:var(--dark-admin-link);background-color:var(--dark-admin-panel)}
+body.wp-admin .acf-btn:not(.acf-btn-secondary):not(.acf-btn-tertiary):not(.acf-btn-clear):not(:disabled):not(.disabled) {background-color:#2271b1;border-color:#2271b1;color:#fff}
+body.wp-admin .acf-btn:not(.acf-btn-secondary):not(.acf-btn-tertiary):not(.acf-btn-clear):not(:disabled):not(.disabled):hover {background-color:#135e96;border-color:#135e96}
+body.wp-admin.post-type-acf-field-group button.acf-btn.acf-btn-tertiary:is(.acf-field-setting-fc-duplicate,.acf-field-setting-fc-delete) {background-color:var(--dark-admin-panel) !important;border-color:var(--dark-admin-border) !important}
+body.wp-admin .acf-required {color:#ff8a80}
+/* The Settings screen colors its footer links with an inline style block. */
+body.wp-admin.acf-admin-page #wpfooter a {color:var(--dark-admin-link)}
+
+/* List tables of ACF's own post types (field groups, post types, taxonomies, options pages). */
+body.wp-admin.acf-internal-post-type .wp-list-table :is(thead,tfoot) :is(th,td) {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border)}
+body.wp-admin.acf-internal-post-type .wp-list-table tbody :is(th,td) {background-color:var(--dark-admin-panel);border-color:#3a3a3a}
+body.wp-admin.acf-internal-post-type .wp-list-table :is(th,td) {color:var(--dark-admin-text)}
+body.wp-admin.acf-internal-post-type .wp-list-table {border-color:var(--dark-admin-border)}
+body.wp-admin.acf-internal-post-type .wp-list-table strong,
+body.wp-admin.acf-internal-post-type .wp-list-table :is(th,td) .acf-emdash,
+body.wp-admin.acf-internal-post-type .subsubsub li .count,
+body.wp-admin.acf-internal-post-type .wp-list-table .post-state {color:var(--dark-admin-muted)}
+body.wp-admin.acf-internal-post-type :is(.row-actions .trash a,.submitdelete),
+body.wp-admin.post-type-acf-field-group .acf-field-object > .handle .row-options a.delete-field {color:#ff8a80}
+
+/* Empty-list placeholders ("Add Your First…") and free's Options Pages preview. */
+body.wp-admin.acf-admin-page :is(.acf-no-field-groups-wrapper,.acf-no-taxonomies-wrapper,.acf-no-post-types-wrapper,.acf-no-options-pages-wrapper,.acf-options-preview-wrapper) h2 {color:var(--dark-admin-text)}
+body.wp-admin.acf-admin-page :is(.acf-no-field-groups-wrapper,.acf-no-taxonomies-wrapper,.acf-no-post-types-wrapper,.acf-no-options-pages-wrapper,.acf-options-preview-wrapper) p {color:var(--dark-admin-muted)}
+
+/* Email opt-in banner above the list tables (free only). Its background grid image is a pale wash meant for white, so it fades out. */
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border);box-shadow:none}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner::before {opacity:.08}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__heading {color:var(--dark-admin-text)}
+body.wp-admin.acf-admin-page :is(.acf-email-opt-in-banner__body,.acf-email-opt-in-banner__fine-print) {color:var(--dark-admin-muted)}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__divider {background:var(--dark-admin-border)}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__input {background:var(--dark-admin-bg);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__input::placeholder {color:var(--dark-admin-muted)}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__input:focus {border-color:var(--dark-admin-link);outline-color:#1e3a52}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__error {color:#ff8a80}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__input[aria-invalid=true] {border-color:#ff8a80}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__error-icon {background-color:#ff8a80}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__success {background:#24452e;border-color:#2f6b45;color:#a3d7b6}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__dismiss {color:var(--dark-admin-muted)}
+body.wp-admin.acf-admin-page .acf-email-opt-in-banner__dismiss:is(:hover,:focus) {background:var(--dark-admin-raised);color:var(--dark-admin-text);outline-color:#1e3a52}
+
+/* Meta boxes and panels on ACF's own screens. */
+body.wp-admin.acf-admin-page :is(.postbox .postbox-header,.postbox .title,.acf-box .postbox-header,.acf-box .title) :is(h2,h3),
+body.wp-admin #acf-admin-tools.tool-export .acf-panel h3 {color:var(--dark-admin-text)}
+body.wp-admin.acf-admin-page #poststuff .postbox-header :is(h2,h3) {color:var(--dark-admin-text) !important}
+body.wp-admin #acf-admin-tools .acf-meta-box-wrap .acf-fields {background-color:var(--dark-admin-panel)}
+body.wp-admin #acf-admin-tools .acf-meta-box-wrap .acf-fields .acf-input,
+body.wp-admin #acf-admin-tools.tool-export .acf-checkbox-list {border-color:var(--dark-admin-border)}
+body.wp-admin #acf-admin-tools.tool-export .acf-checkbox-list li {border-bottom-color:#3a3a3a}
+
+/* Field group editor: field list, field rows, open field settings, sub-field nesting. */
+body.wp-admin #acf-field-group-fields .acf-field-list {background-color:var(--dark-admin-bg)}
+body.wp-admin #acf-field-group-fields .acf-field-list .no-fields-message,
+body.wp-admin .acf-field-object,
+body.wp-admin.post-type-acf-field-group .acf-field-object .settings,
+body.wp-admin.post-type-acf-field-group .acf-field.acf-field-setting-fc_layout {background-color:var(--dark-admin-panel)}
+body.wp-admin.post-type-acf-field-group .acf-field-object,
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields .acf-field-list-wrap.-empty,
+body.wp-admin #acf-field-group-fields .acf-field-list-wrap {border-color:#3a3a3a}
+body.wp-admin.post-type-acf-field-group :is(.acf-thead,.acf-tfoot,.acf-field-settings-fc_head),
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields :is(.acf-field-object-tab,.acf-field-object-accordion) {background-color:var(--dark-admin-raised);border-color:#3a3a3a}
+body.wp-admin.post-type-acf-field-group :is(.acf-thead,.acf-tfoot) li {color:var(--dark-admin-text)}
+body.wp-admin.post-type-acf-field-group .acf-field-object.open {background-color:var(--dark-admin-panel)}
+body.wp-admin.post-type-acf-field-group .acf-field-object .handle,
+body.wp-admin.post-type-acf-field-group .acf-field-object .handle li {color:var(--dark-admin-text)}
+body.wp-admin.post-type-acf-field-group .acf-field-object .handle .acf-sortable-handle {color:var(--dark-admin-muted)}
+body.wp-admin.post-type-acf-field-group .acf-field-object.open > .handle {background-color:#2b3a4a;border-color:#3b5a78}
+body.wp-admin.post-type-acf-field-group .acf-field-object.open > .handle a {color:var(--dark-admin-link) !important}
+body.wp-admin.post-type-acf-field-group .acf-field-object.open > .handle a.delete-field {color:#ff8a80 !important}
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields .acf-input-sub .acf-field-object .handle:hover,
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields .acf-input-sub .acf-field-object.open > .handle {background-color:var(--dark-admin-raised) !important}
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields .acf-field-list-wrap .acf-input-sub {border-color:#4f4f4f}
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields .acf-field-list.-empty .no-fields-message .no-fields-message-inner h2 {color:var(--dark-admin-text)}
+body.wp-admin.post-type-acf-field-group #acf-field-group-fields .acf-field-list.-empty .no-fields-message .no-fields-message-inner p {color:var(--dark-admin-muted)}
+
+/* Field type icons: a pale blue disc behind a blue glyph (the glyph is a mask on ::before, painted with its background color). */
+body.wp-admin .field-type-icon {background-color:#24313e;border-color:#3b5a78;color:var(--dark-admin-link)}
+body.wp-admin .field-type-icon::before {background-color:var(--dark-admin-link)}
+
+/* Tabs (field settings tabs, post type and taxonomy settings, tab fields on edit screens). */
+body.wp-admin :is(.acf-fields .acf-tab-wrap,.acf-admin-page.acf-internal-post-type .acf-tab-wrap,.acf-browse-fields-modal-wrap .acf-tab-wrap) {background-color:var(--dark-admin-raised);border-bottom-color:var(--dark-admin-border)}
+body.wp-admin :is(.acf-fields .acf-field-settings-tab-bar,.acf-fields .acf-tab-wrap .acf-tab-group,.acf-admin-page.acf-internal-post-type .acf-field-settings-tab-bar,.acf-admin-page.acf-internal-post-type .acf-tab-wrap .acf-tab-group) {border-bottom-color:#3a3a3a}
+body.wp-admin :is(.acf-fields .acf-field-settings-tab-bar,.acf-fields .acf-tab-wrap .acf-tab-group,.acf-admin-page.acf-internal-post-type .acf-field-settings-tab-bar,.acf-admin-page.acf-internal-post-type .acf-tab-wrap .acf-tab-group) li a {color:var(--dark-admin-muted)}
+body.wp-admin :is(.acf-fields .acf-field-settings-tab-bar,.acf-fields .acf-tab-wrap .acf-tab-group,.acf-admin-page.acf-internal-post-type .acf-field-settings-tab-bar,.acf-admin-page.acf-internal-post-type .acf-tab-wrap .acf-tab-group) li a:hover {color:var(--dark-admin-text)}
+body.wp-admin :is(.acf-fields .acf-field-settings-tab-bar,.acf-fields .acf-tab-wrap .acf-tab-group,.acf-admin-page.acf-internal-post-type .acf-field-settings-tab-bar,.acf-admin-page.acf-internal-post-type .acf-tab-wrap .acf-tab-group) li.active a {color:var(--dark-admin-link);border-bottom-color:var(--dark-admin-link)}
+body.wp-admin .acf-fields > .acf-tab-wrap {background-color:var(--dark-admin-raised)}
+body.wp-admin :is(.acf-tab-group li a,.acf-fields > .acf-tab-wrap .acf-tab-group li a,.acf-postbox.seamless > .acf-fields > .acf-tab-wrap .acf-tab-group li a,.acf-fields.-clear > .acf-tab-wrap .acf-tab-group li a) {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border);color:var(--dark-admin-muted)}
+body.wp-admin :is(.acf-tab-group li a,.acf-fields > .acf-tab-wrap .acf-tab-group li a,.acf-postbox.seamless > .acf-fields > .acf-tab-wrap .acf-tab-group li a,.acf-fields.-clear > .acf-tab-wrap .acf-tab-group li a):hover {background-color:#3d3d3d;color:var(--dark-admin-text)}
+body.wp-admin :is(.acf-tab-group li.active a,.acf-fields > .acf-tab-wrap .acf-tab-group li.active a,.acf-postbox.seamless > .acf-fields > .acf-tab-wrap .acf-tab-group li.active a,.acf-fields.-clear > .acf-tab-wrap .acf-tab-group li.active a) {background-color:var(--dark-admin-panel);color:var(--dark-admin-text)}
+body.wp-admin .acf-tab-wrap.-left .acf-tab-group li a {border-color:#3a3a3a;color:var(--dark-admin-link);background-color:transparent}
+body.wp-admin .acf-tab-wrap.-left .acf-tab-group li.active a {border-color:var(--dark-admin-border);color:var(--dark-admin-text);background-color:var(--dark-admin-panel)}
+body.wp-admin .acf-postbox.seamless > .acf-fields > .acf-tab-wrap {background-color:transparent}
+
+/* Field groups as meta boxes in the block editor: ACF sets their text to #444 and a light header hover. */
+body.wp-admin #editor .postbox {color:var(--dark-admin-text)}
+body.wp-admin #editor .postbox > .postbox-header:hover {background:var(--dark-admin-raised)}
+
+/* Field inputs on any edit screen: field rows, tables, descriptions, true/false switch. */
+body.wp-admin :is(.acf-fields,.acf-table,.acf-table > tbody > tr > th,.acf-table > tbody > tr > td,.acf-table > thead > tr > th,.acf-table > thead > tr > td) {background-color:var(--dark-admin-panel);border-color:#3a3a3a;color:var(--dark-admin-text)}
+body.wp-admin.acf-admin-page .acf-table.-clear,
+body.wp-admin.acf-admin-page .acf-table.-clear :is(tr,th,td),
+body.wp-admin .acf-postbox.seamless > .acf-fields {background-color:transparent}
+body.wp-admin .acf-table tr.acf-field > td.acf-label {background-color:var(--dark-admin-raised)}
+body.wp-admin .acf-fields > .acf-field,
+body.wp-admin .acf-field[data-width] + .acf-field[data-width],
+body.wp-admin .acf-table tr.acf-field > td.acf-input {border-color:#3a3a3a}
+body.wp-admin .acf-field p.description {color:var(--dark-admin-muted)}
+/* Label columns of left-aligned and sidebar field layouts are painted by a ::before. */
+body.wp-admin .acf-fields.-left > .acf-field::before {background-color:var(--dark-admin-raised);border-color:#3a3a3a}
+body.wp-admin .acf-fields.-sidebar::before {background-color:var(--dark-admin-raised);border-color:#3a3a3a}
+body.wp-admin :is(.acf-input-prepend,.acf-input-append) {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin :is(.acf-switch,.acf-admin-page .acf-switch) {background-color:#5c5c5c;border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin .acf-switch.-on {background-color:#2271b1;border-color:#2271b1}
+body.wp-admin .acf-switch .acf-switch-slider {background-color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
+body.wp-admin :is(.acf-switch .acf-switch-on,.acf-switch .acf-switch-off) {color:#fff}
+
+/* Repeater and flexible content (PRO). */
+body.wp-admin .acf-repeater > table,
+body.wp-admin .acf-repeater > table > tbody > tr.ui-sortable-placeholder td {background-color:var(--dark-admin-panel)}
+body.wp-admin .acf-repeater :is(.acf-row-handle.order,.acf-row-handle.remove) {background-color:var(--dark-admin-raised);border-color:#3a3a3a;color:var(--dark-admin-muted)}
+body.wp-admin .acf-repeater .acf-row-handle.order:hover {color:var(--dark-admin-text)}
+body.wp-admin .acf-repeater .acf-row-handle.order + td,
+body.wp-admin .acf-repeater:is(.-row,.-block) > table > tbody > tr > td {border-color:#3a3a3a}
+body.wp-admin .acf-flexible-content .layout {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap .acf-fc-layout-handle {color:var(--dark-admin-text)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap .acf-fc-layout-original-title {color:var(--dark-admin-muted)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap :is(.acf-fc-layout-order,.acf-fc-layout-draggable-icon):not(.acf-fc-layout-order + .acf-fc-layout-draggable-icon) {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border);color:var(--dark-admin-muted)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap .acf-layout-disabled {background-color:#4f4f4f;color:var(--dark-admin-text)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap .acf-fc-layout-controls :is(.acf-icon.-plus-alt,.acf-icon.-duplicate-alt,.acf-icon.-trash-alt,.acf-icon.-more-alt,.acf-icon.-power) {background-color:var(--dark-admin-text)}
+body.wp-admin .acf-flexible-content .layout .acf-fc-layout-actions-wrap .acf-fc-layout-controls .acf-icon.-collapse {color:var(--dark-admin-text)}
+body.wp-admin .acf-flexible-content .layout > .acf-table > tbody > tr {background-color:var(--dark-admin-panel)}
+body.wp-admin .acf-flexible-content .layout > .acf-table > thead > tr > th {background-color:var(--dark-admin-raised)}
+body.wp-admin .acf-flexible-content .no-value-message {border-color:var(--dark-admin-border);color:var(--dark-admin-muted)}
+
+/* Link, relationship, gallery and accordion fields. */
+body.wp-admin .acf-link .link-wrap {background-color:var(--dark-admin-bg);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-link .link-wrap :is(.link-title,.link-url) {color:var(--dark-admin-text)}
+body.wp-admin .acf-link .link-wrap .link-url {color:var(--dark-admin-link)}
+body.wp-admin :is(.acf-relationship,.acf-relationship .filters,.acf-relationship .selection .values) {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-relationship .selection .choices {background-color:var(--dark-admin-raised)}
+body.wp-admin .acf-relationship .selection .choices .list {border-right-color:var(--dark-admin-border)}
+body.wp-admin .acf-relationship .list .acf-rel-item {color:var(--dark-admin-text)}
+body.wp-admin .acf-relationship .list .acf-rel-item.disabled {color:#8f8f8f}
+body.wp-admin .acf-relationship .list .acf-rel-item:is(:hover,.relationship-hover) {background-color:#2271b1;color:#fff}
+body.wp-admin .acf-relationship .list .acf-rel-item.disabled:hover {background-color:transparent;color:#8f8f8f}
+body.wp-admin .acf-gallery {border-color:var(--dark-admin-border)}
+body.wp-admin .acf-gallery :is(.acf-gallery-main,.acf-gallery-toolbar) {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-gallery .acf-gallery-side {background-color:var(--dark-admin-raised);border-left-color:var(--dark-admin-border)}
+body.wp-admin .acf-gallery .acf-gallery-side-info {background-color:var(--dark-admin-bg);border-bottom-color:var(--dark-admin-border)}
+body.wp-admin .acf-gallery .acf-gallery-side-info p,
+body.wp-admin .acf-gallery .acf-gallery-side-data :is(.acf-label,th.label) {color:var(--dark-admin-muted)}
+body.wp-admin .acf-gallery .acf-gallery-side-info p strong {color:var(--dark-admin-text)}
+body.wp-admin .acf-gallery .acf-gallery-side-info a.acf-gallery-edit {color:var(--dark-admin-link)}
+body.wp-admin .acf-gallery .acf-gallery-side-info a.acf-gallery-remove {color:#ff8a80}
+body.wp-admin .acf-gallery .acf-gallery-attachment .margin {background-color:var(--dark-admin-raised);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-gallery .acf-gallery-attachment .filename {background-color:var(--dark-admin-raised);border-top-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin .acf-gallery-side .acf-tab-group li.active a {background-color:var(--dark-admin-raised)}
+body.wp-admin .acf-accordion {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin .acf-accordion .acf-accordion-title:hover {background-color:var(--dark-admin-raised)}
+body.wp-admin .acf-accordion .acf-accordion-title :is(label,svg.acf-accordion-icon) {color:var(--dark-admin-text)}
+body.wp-admin .acf-field.acf-accordion .acf-input.acf-accordion-content > .acf-fields {border-top-color:#3a3a3a}
+body.wp-admin .acf-btn.acf-btn-clear {color:var(--dark-admin-muted)}
+body.wp-admin .acf-btn.acf-btn-clear:hover {color:var(--dark-admin-link)}
+
+/* Select2 (field type picker, location rules, relational and multi-selects). Select2 is a shared library, so only ACF's instances are
+   styled: ACF marks its inline container with -acf, and its dropdown (attached to <body> without a marker) is the open one while an -acf
+   container is open, which :has() can tell. ACF marks its option colors !important. */
+body.wp-admin .select2-container.select2-container--default.-acf :is(.select2-selection--single,.select2-selection--multiple,.select2-selection__rendered) {background-color:var(--dark-admin-bg);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin .select2-container.select2-container--default.-acf .select2-selection--multiple .select2-selection__choice {background-color:#2b3a4a;border-color:#3b5a78;color:var(--dark-admin-text)}
+body.wp-admin .select2-container.select2-container--default.-acf .select2-selection--multiple .select2-selection__choice .select2-selection__choice__remove {color:var(--dark-admin-link)}
+body.wp-admin .select2-container.select2-container--default.-acf .select2-selection__clear {color:var(--dark-admin-muted)}
+body.wp-admin:has(.select2-container.-acf.select2-container--open) .select2-container--open .select2-dropdown {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin:has(.select2-container.-acf.select2-container--open) .select2-container--open .select2-search__field {background-color:var(--dark-admin-bg);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+body.wp-admin:has(.select2-container.-acf.select2-container--open) .select2-container--open .select2-results__option[aria-selected="true"] {background-color:#2b3a4a !important;color:var(--dark-admin-text) !important}
+body.wp-admin:has(.select2-container.-acf.select2-container--open) .select2-container--open :is(.select2-results__option--highlighted[aria-selected],.select2-results__option .select2-results__option--highlighted) {background-color:#2271b1 !important;color:#fff !important}
+body.wp-admin:has(.select2-container.-acf.select2-container--open) .select2-container--open .select2-results__group {background-color:var(--dark-admin-raised);border-color:#3a3a3a;color:var(--dark-admin-muted)}
+
+/* Modals (Browse Fields, Generate PHP, etc.). */
+body.wp-admin .acf-modal {background-color:var(--dark-admin-panel);color:var(--dark-admin-text)}
+body.wp-admin .acf-modal .acf-modal-content {background-color:var(--dark-admin-panel)}
+body.wp-admin .acf-modal .acf-modal-title .acf-modal-close {border-color:var(--dark-admin-border);color:var(--dark-admin-muted)}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-picker {background-color:var(--dark-admin-panel)}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-picker .acf-modal-title {background-color:var(--dark-admin-raised);border-color:#3a3a3a}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-picker .acf-modal-content :is(.acf-field-types-tab,.acf-field-type-search-results) .acf-field-type {background-color:var(--dark-admin-raised);border-color:#3a3a3a;color:var(--dark-admin-text)}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-picker .acf-modal-content :is(.acf-field-types-tab,.acf-field-type-search-results) .acf-field-type:is(:hover,.selected) {background-color:#2b3a4a;border-color:#3b5a78}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-type-preview {background-color:var(--dark-admin-bg);border-color:#3a3a3a}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-type-preview .field-type-preview-container {background-color:rgba(40,40,40,.64)}
+body.wp-admin .acf-modal.acf-browse-fields-modal .acf-field-type-preview .field-type-desc {color:var(--dark-admin-muted)}
+body.wp-admin .acf-modal.acf-browse-fields-modal.no-results-found .acf-modal-title {border-bottom-color:#3a3a3a}

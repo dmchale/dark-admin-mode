@@ -174,6 +174,22 @@ html, body.wp-admin, #wpwrap, #wpcontent, #wpbody {background:var(--dark-admin-b
 #wpbody .media-frame.mode-grid .media-frame-content {background:transparent}
 /* Quicktags (text editor) toolbar, e.g. inline Edit Comment. */
 .wp-admin .quicktags-toolbar {background:var(--dark-admin-panel);border-bottom-color:var(--dark-admin-border)}
+/* Classic editor (TinyMCE) chrome, e.g. a plugin's WYSIWYG field or a classic edit screen: tabs, toolbar, menus, status bar. The content
+   iframe is the theme's editor canvas (editor-style.css) and stays as the theme draws it, like the block editor canvas. */
+.wp-admin .wp-editor-container {background:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+.wp-admin .wp-switch-editor {background:var(--dark-admin-bg);border-color:var(--dark-admin-border);color:var(--dark-admin-muted)}
+.wp-admin :is(.html-active .switch-html,.tmce-active .switch-tmce) {background:var(--dark-admin-panel);border-bottom-color:var(--dark-admin-panel);color:var(--dark-admin-text)}
+.wp-admin :is(div.mce-panel,div.mce-toolbar-grp,div.mce-statusbar,.mce-menu,.mce-floatpanel) {background:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+.wp-admin div.mce-toolbar-grp {border-bottom-color:var(--dark-admin-border)}
+.wp-admin :is(.mce-toolbar .mce-btn-group .mce-btn,.mce-btn) :is(button,.mce-ico,.mce-txt),
+.wp-admin :is(.mce-path,.mce-path-item,.mce-statusbar .mce-container-body,.mce-menu-item .mce-text,.mce-menu-item .mce-ico) {color:var(--dark-admin-text)}
+.wp-admin .mce-toolbar .mce-btn-group .mce-btn:is(:hover,:focus,.mce-active) {background:var(--dark-admin-raised);border-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+.wp-admin .mce-toolbar .mce-btn-group .mce-btn.mce-listbox {background:var(--dark-admin-bg);border-color:var(--dark-admin-border)}
+.wp-admin :is(.mce-menu-item:hover,.mce-menu-item.mce-selected,.mce-menu-item:focus) {background:var(--dark-admin-raised)}
+/* Color picker button (wp-color-picker, used by plugin settings fields): the swatch keeps the chosen color; its label half follows the scheme. */
+.wp-admin .wp-color-result-text {background:var(--dark-admin-raised);border-left-color:var(--dark-admin-border);color:var(--dark-admin-text)}
+/* Publish box action bar on classic edit screens and plugin options pages. */
+.wp-admin #major-publishing-actions {background:var(--dark-admin-raised);border-top-color:var(--dark-admin-border)}
 .wp-admin :is(.upload-plugin,.upload-theme) .install-help {color:var(--dark-admin-muted)}
 .wp-admin .contextual-help-tabs .active,.wp-admin .contextual-help-tabs a:is(:hover,:focus) {background:var(--dark-admin-raised);color:var(--dark-admin-link)}
 .wp-admin .contextual-help-tabs .active a {color:var(--dark-admin-link)}

@@ -52,6 +52,11 @@ final class Integrations {
 			$integrations['formidable'] = 'Formidable Forms';
 		}
 
+		// Free or PRO: both define the ACF class.
+		if ( class_exists( 'ACF' ) ) {
+			$integrations['advanced-custom-fields'] = 'Advanced Custom Fields';
+		}
+
 		/**
 		 * Filters the plugin integrations Dark Admin Mode loads. Remove a slug to turn that
 		 * integration off for every user on the site.

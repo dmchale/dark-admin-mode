@@ -43,7 +43,7 @@
 body.frm-white-body,body.post-type-frm_display.edit-php {background:var(--dark-admin-bg)}
 .frm-white-body #frm_top_bar,.frm-grey-body #frm_top_bar,#frm_top_bar ul.frm_form_nav {background:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
 .wp-admin :is(.frm-card-item,.frm-card-box,.frm-inline-message,.frm-embed-message,.frm-dialog,.frm-option-box,.frm-tip-badge,.frm-cta.frm-cta-border .frm-cta-footer,.frm-forms-list-embeds-posts,.frm_white_bg,.frm-bg-white,.frm-block-color-panel,.frm-block-color-picker .frm-block-color-toggle,.frm-mcp-step-marker,.frm-mcp-clients label,.frm_posttax_opt_list,.frm_field_opts_popup,.frm-insert-fields-hover,.frm-settings-screenshot-toolbar+div,.frm_form_action_settings .widget-top,.frm-payments-tab.frm-active,.frm_wrap .frm_choose_image_box,.columns-2 .frm-right-panel+div),
-.frm_wrap #post-body-content,.wp-admin :is(#frm_field_group_popup,#frm_field_multiselect_popup,#frm_small_device_message,#frm-forms-list-settings) {background:var(--dark-admin-panel);color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
+.frm_wrap #post-body-content,.wp-admin :is(#frm_field_group_popup,#frm_field_multiselect_popup,#frm_small_device_message,#frm-forms-list-settings,#frm_custom_applications_placeholder) {background:var(--dark-admin-panel);color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
 .wp-admin :is(.frm-payments-tabs .frm-payments-tab,.frm-row-layout-option,.frm_field_key,.frm-coupons-upsell,.post-type-frm_display .nav-tab,.frm_admin_progress) {background:var(--dark-admin-raised);color:var(--dark-admin-text)}
 /* Formidable forces these white with !important. */
 .frm-white-body .postbox,.frm-white-body .postbox :is(h3,h4) {background:var(--dark-admin-panel) !important}
