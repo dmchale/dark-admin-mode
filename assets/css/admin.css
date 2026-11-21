@@ -89,7 +89,8 @@ html, body.wp-admin, #wpwrap, #wpcontent, #wpbody {background:var(--dark-admin-b
 .wp-admin #screen-meta-links .show-settings,.wp-admin .screen-reader-shortcut {background:var(--dark-admin-panel);color:var(--dark-admin-link)}
 .wp-admin #dashboard-widgets :is(h3,h4,.no-activity) {color:var(--dark-admin-muted)}
 .wp-admin .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus) {color:var(--dark-admin-text)}
-.wp-admin .notice p {color:inherit}
+/* Core's legacy notice markup (div.error / div.updated without .notice) gets its own near-black paragraph color. */
+.wp-admin :is(.notice,div.error,div.updated) p {color:inherit}
 .wp-admin .notice a {color:var(--dark-admin-link)}
 .wp-admin .button.button-link-delete {color:#ff9999;border-color:#ff9999}
 .wp-admin #dashboard-widgets :is(.no-activity p,.community-events-footer,.event-info-inner,.event-city,.event-date,.event-time),.wp-admin .subsubsub a .count {color:var(--dark-admin-muted)}

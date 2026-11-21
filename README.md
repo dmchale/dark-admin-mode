@@ -4,6 +4,27 @@ A dark Administration Color Scheme for the WordPress admin. Each user opts in fr
 
 Install `dark-admin-mode.zip` from the [latest release](https://github.com/dmchale/dark-admin-mode/releases/latest) (not the "Source code" zips, which unpack under the wrong folder name). Installed sites update from GitHub Releases through the bundled [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (`lib/`, MIT).
 
+## Supported plugins
+
+Some plugins draw their own admin screens instead of using core's markup. Dark Admin Mode styles those only for the plugins listed here, and each one gets its own stylesheet that loads only while that plugin is active.
+
+| Plugin | Tested version |
+| --- | --- |
+| [Formidable Forms](https://wordpress.org/plugins/formidable/) (Lite, Pro and the Views add-on) | Lite 7.1.1, Pro 7.1.1, Views 5.13 |
+
+Support covers the latest release of each plugin, and only that release. If a supported plugin looks wrong, first update it to its latest version. If it still looks wrong, it changed after I tested it. Open an issue with a screenshot, and in the meantime turn its styling off:
+
+* **For yourself:** Users → Profile → *Dark Admin Mode plugin styles*. Every supported plugin is on by default; untick one to leave its screens as the plugin draws them.
+* **For the whole site:** remove its slug with the `dark_admin_mode_integrations` filter, e.g. `add_filter( 'dark_admin_mode_integrations', fn( $i ) => array_diff_key( $i, [ 'formidable' => true ] ) );`
+
+Previews of your site's front end, such as Formidable's Styles preview and the Views editor canvas, are left as the plugin draws them.
+
+### Requesting a plugin
+
+Open an issue naming the plugin, with a link to its wordpress.org page (or its GitHub repo). Screenshots and notes on what to look at help most: alert bars on the dashboard? A fully custom settings area that needs a re-skin? Something else? I'll do my best with "can you make this plugin look better", but specific examples help. Free plugins are the easiest to support, since anyone can install them.
+
+For premium plugins, assume I don't own a license. Supporting a plugin means testing every new release, which takes a licensed copy that receives updates. The best person to ask for support for a premium plugin is its author: if that's you and you'd like your plugin supported, open an issue and offer a license or test copy, and we'll work out the details privately. I won't ask users to share their copies of your paid plugins.
+
 ## Screenshots
 
 ![The Plugins screen in Dark Admin Mode](screenshots/plugins.png)

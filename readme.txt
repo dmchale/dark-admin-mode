@@ -22,7 +22,9 @@ It styles core admin surfaces: dashboard, list tables, forms, settings, Site Hea
 * Updates come from the plugin's GitHub Releases, shown in Dashboard → Updates like any other plugin. That check is the only external request it makes.
 * Deactivating gives everyone still using it their previous scheme back (on multisite, when network-deactivated).
 
-Not styled: the block editor's content canvas, the public site, and third-party plugin screens that bring their own styling.
+Supported plugins get their own styling too: currently Formidable Forms (Lite, Pro and the Views add-on). Each is on by default, and anyone can turn it off for themselves under Users → Profile → Dark Admin Mode plugin styles. Only the latest release of a supported plugin is supported.
+
+Not styled: the block editor's content canvas, the public site, front-end previews inside supported plugins, and screens of other plugins that bring their own styling.
 
 == Installation ==
 
@@ -45,6 +47,10 @@ Every user still on Dark Admin Mode goes back to the scheme they used before (or
 = Where do updates come from? =
 
 GitHub Releases, not WordPress.org. The plugin checks https://github.com/dmchale/dark-admin-mode about twice a day and WordPress offers new versions the usual way. Its `Update URI` header keeps WordPress from ever replacing it with an unrelated WordPress.org plugin of the same name.
+
+= A supported plugin looks wrong after its update. What do I do? =
+
+Make sure that plugin is on its latest version; only the latest release is supported. If it still looks wrong, untick it under Users → Profile → Dark Admin Mode plugin styles until a Dark Admin Mode update catches up. Site owners can turn it off for everyone with the `dark_admin_mode_integrations` filter.
 
 = Does it follow my system's dark/light setting? =
 

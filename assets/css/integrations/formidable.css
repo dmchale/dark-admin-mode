@@ -1,0 +1,229 @@
+/* Dark Admin Mode: Formidable Forms. Loaded after Formidable's own admin styles, only for users on the scheme who keep this integration on.
+   Never the front-end previews (Styles screen preview, Views editor canvas, preview pages): those show the site's front end, so they are the form style's to draw. */
+
+/* Formidable builds its admin from these tokens. Formidable's own selector list, doubled up (:root:root) because some screens, like the
+   Views editor, print its light token block again inline after this sheet. The grey scale flips (light surfaces become dark ones, dark
+   text becomes light). The brand blues Formidable uses for text become the scheme's link blues; pale blue backgrounds become dark tints.
+   Fills that carry white text (buttons, toggles, banners) go back to core's dark-scheme blue further down. */
+:root:root,:root .frm-white-body,:root .frm_wrap {
+    --grey-900: #f2f2f2;
+    --grey-800: #e3e3e3;
+    --grey-700: #e3e3e3;
+    --grey-600: #cccccc;
+    --grey-500: #b5b5b5;
+    --grey-400: #8f8f8f;
+    --grey-300: #5c5c5c;
+    --grey-200: #4f4f4f;
+    --grey-100: #3a3a3a;
+    --grey-50: #333333;
+    --grey-25: #2e2e2e;
+    --medium-grey: rgba(227, 227, 227, 0.7);
+    --lightest-grey: #282828;
+    --primary-900: #dbeeff;
+    --primary-800: #c2e1ff;
+    --primary-700: #c2e1ff;
+    --primary-600: #a8d4ff;
+    --primary-500: #8ac7ff;
+    --primary-400: #8ac7ff;
+    --primary-300: #8ac7ff;
+    --primary-200: #3b5a78;
+    --primary-100: #2b3a4a;
+    --primary-50: #24313e;
+    --primary-25: #212b35;
+    --error-300: #7a2e35;
+    --error-100: #4a262a;
+    --error-25: #3d2326;
+    --success-200: #2d6a3c;
+    --success-100: #24452e;
+    --success-50: #1f3626;
+    --success-25: #1c2e21;
+}
+
+/* Page and surfaces Formidable paints white directly instead of through its tokens. */
+body.frm-white-body,body.post-type-frm_display.edit-php {background:var(--dark-admin-bg)}
+.frm-white-body #frm_top_bar,.frm-grey-body #frm_top_bar,#frm_top_bar ul.frm_form_nav {background:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+.wp-admin :is(.frm-card-item,.frm-card-box,.frm-inline-message,.frm-embed-message,.frm-dialog,.frm-option-box,.frm-tip-badge,.frm-cta.frm-cta-border .frm-cta-footer,.frm-forms-list-embeds-posts,.frm_white_bg,.frm-bg-white,.frm-block-color-panel,.frm-block-color-picker .frm-block-color-toggle,.frm-mcp-step-marker,.frm-mcp-clients label,.frm_posttax_opt_list,.frm_field_opts_popup,.frm-insert-fields-hover,.frm-settings-screenshot-toolbar+div,.frm_form_action_settings .widget-top,.frm-payments-tab.frm-active,.frm_wrap .frm_choose_image_box,.columns-2 .frm-right-panel+div),
+.frm_wrap #post-body-content,.wp-admin :is(#frm_field_group_popup,#frm_field_multiselect_popup,#frm_small_device_message,#frm-forms-list-settings) {background:var(--dark-admin-panel);color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
+.wp-admin :is(.frm-payments-tabs .frm-payments-tab,.frm-row-layout-option,.frm_field_key,.frm-coupons-upsell,.post-type-frm_display .nav-tab,.frm_admin_progress) {background:var(--dark-admin-raised);color:var(--dark-admin-text)}
+/* Formidable forces these white with !important. */
+.frm-white-body .postbox,.frm-white-body .postbox :is(h3,h4) {background:var(--dark-admin-panel) !important}
+.frm-white-body table.widefat :is(thead,tfoot),.frm-white-body .striped>tbody>:nth-child(odd) {background:var(--dark-admin-panel)}
+.frm-white-body .striped>tbody>:nth-child(even) {background:var(--dark-admin-raised)}
+.wp-admin :is(.frm-with-line>span,.accordion-section-content h4 span) {background:var(--dark-admin-panel)}
+.wp-admin :is(.frm-right-panel a.frm_add_logic_link,.frm-collapsible),.wp-admin :is(.frm-right-panel a.frm_add_logic_link,.frm-collapsible):hover,.wp-admin #frm-options-panel h3,.wp-admin #frm-options-panel h3:hover {background-color:var(--dark-admin-panel)}
+
+/* White outline buttons (Search, Import, preview buttons). */
+.wp-admin .btn,.frm-white-body #search-submit,.frm-white-body .frm-preview-buttons button {background:var(--dark-admin-panel);border-color:var(--dark-admin-link);color:var(--dark-admin-link)}
+.wp-admin .frm_toggle_slider::before {background-color:var(--dark-admin-text)}
+
+/* Page titles: Formidable colors the h1 with a dark grey that is not one of its tokens. */
+.frm-white-body #frm_top_bar h1,.frm-white-body .frm_wrap h1 {color:var(--dark-admin-text)}
+
+/* Blue fills with white text: the light link blue from the tokens is too pale behind white, so these use core's button blue. */
+.post-type-frm_display.wp-core-ui .button-primary,.frm-button-primary,.wp-core-ui .button-primary.frm-button-primary,.frm_single_entry_page #frm-publishing .button-primary {background-color:#2271b1 !important;border-color:#8ac7ff !important;color:#fff !important}
+.wp-core-ui .button-primary.frm-button-primary:not([disabled]):hover,.frm-button-primary:not([disabled]):hover,.frm-white-body .frm-button-primary:is(:focus,:active),.wp-admin :is(#frm-addons-page,#form_global_settings,#frm_upgrade_modal) .button-primary:focus {background:#135e96 !important}
+.wp-admin :is(.frm-review-notice #frmapi-feedback .frm_button_submit,.frm-card-box-progress-bar>span,.frm-category-icon,.frm-icon-wrapper,.frm-hover-icons>.frm-create-form,.frm-ready-made-solution .frm-hover-icons a,.frm-hover-icons>.frm-unlock-form,.frm-hover-icons>.frm-unlock-form .frmsvg,.frm-bg-primary-500,input:checked+.frm_toggle .frm_toggle_slider,.frm_toggle_long .frm_toggle_slider,.edit_field_type_divider .frm-divider-icon.frmsvg,.frm_code_list.frm_grid_container a:hover,.frm-dashboard-banner,.frm-dashboard-banner::before,#frm_form_pf_importer button) {background-color:#2271b1}
+.wp-admin :is(#frm_small_device_message_container,#frm_small_device_message::before,#frm_banner) {background-color:#2271b1}
+.wp-admin :is(.frm-review-notice #frmapi-feedback .frm_button_submit:is(:hover,:focus),.edit_field_type_divider:is(.selected,:hover) .frm-divider-icon.frmsvg) {background-color:#135e96}
+.frm-hover-icons :is(.frm-create-form,.frm-unlock-form,.frm-unlock-form .frmsvg):hover,.frm-ready-made-solution .frm-hover-icons a:hover,.frm-email-style__button[data-action=selected] {background-color:#135e96 !important}
+:is(.frm_wrap,.frm-white-body,.field-group) input[type=checkbox]:checked:is(:hover,:has(+label:hover)):not(:disabled):not([readonly]):not(:focus),:is(.frm_wrap,.frm-white-body,.field-group) label:hover>input[type=checkbox]:checked:not(:disabled):not([readonly]):not(:focus) {background-color:#135e96 !important}
+
+/* Status tags: pale fills with dark text in Formidable. */
+.wp-admin .frm-meta-tag {background-color:var(--primary-100)}
+.wp-admin .frm-meta-tag.frm-lt-green-tag,.wp-admin .frm-entry-status-0 {color:#a3d7b6}
+.wp-admin .frm-meta-tag.frm-red-tag {color:#ff9999}
+.wp-admin .frm-meta-tag.frm-orange-tag {background-color:#3d2a20;color:#ffb38f}
+.wp-admin .frm-meta-tag.frm-green-tag {background-color:#2d6a3c}
+
+/* Dashboard placeholders: a light screenshot of sample data. Multiplying it with the panel turns its white into the panel and keeps a faint ghost of the sample. */
+.wp-admin .frm-widget-placeholder {background-color:var(--dark-admin-panel);background-blend-mode:multiply}
+
+/* Secondary buttons: white in Formidable; outlined in the scheme's link blue, like core's buttons. Formidable's hover/focus rule uses its tokens and stays. */
+/* `body.wp-admin` throughout: some Formidable screens print their stylesheets after ours (the Styles screen has no `wp-core-ui` body class either). */
+body.wp-admin.frm-white-body :is(.button:not(.frm-button-primary),.button-secondary,.frm-button-secondary),body.wp-admin :is(.button.frm-button-secondary,.frm-button-secondary),body.wp-admin #frm-form-button .frm_button_submit,body.wp-admin .frm-form-button .frm_button_submit {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-link);color:var(--dark-admin-link)}
+
+/* Controls Formidable whitens alongside its inputs (inputs themselves are covered by the scheme's input rule). */
+body.wp-admin :is(.frm-fields button.btn,.frm-fields .frm-input-field,button.frm_choose_image_box,.frm_form_field.frm_scroll_box .frm_opt_container,.frmdates_add_blackout_date_link,.frmdates_add_exception_link) {background-color:var(--dark-admin-bg);color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
+
+/* Segmented tabs (Add Fields / Field Options, style sections): a recessed track with a raised pill for the active tab. */
+body.wp-admin .frm-style-tabs-wrapper .frm-tabs-delimiter {background-color:var(--dark-admin-bg)}
+body.wp-admin .frm-style-tabs-wrapper .frm-tabs-delimiter .frm-tabs-active-underline {background-color:var(--dark-admin-raised)}
+
+/* Form builder canvas: field sub-labels (e.g. First / Last) inherit a dark grey. */
+body.wp-admin #frm-show-fields .frm_description {color:var(--dark-admin-muted)}
+/* Required-field asterisks: Formidable's red is too dark on the dark canvas. */
+body.wp-admin #frm-show-fields .frm_required {color:#ff8a80}
+
+/* Inbox count badge on the dashboard: core's badge red, which white text reads on. */
+body.wp-admin .frm_wrap .update-plugins.frm_inbox_count {background-color:#d63638}
+
+/* Front-end previews keep Formidable's light surface and tokens: the Styles screen preview shows the form as its style draws it, and
+   the Views editor canvas shows the view with its own style settings (row style, grid and calendar colors). In the Styles preview the
+   form's own style variables also win back the inputs from the scheme's input rule. */
+#frm_style_preview,
+#frm_view_editor_preview_area {
+    color-scheme: light;
+    background-color: #fff;
+    color: #3c434a;
+    --grey-900: #101828;
+    --grey-800: #1d2939;
+    --grey-700: #344054;
+    --grey-600: #475467;
+    --grey-500: #667085;
+    --grey-400: #98a2b3;
+    --grey-300: #d0d5dd;
+    --grey-200: #eaecf0;
+    --grey-100: #f2f4f7;
+    --grey-50: #f9fafb;
+    --grey-25: #fcfcfd;
+    --medium-grey: rgba(40, 47, 54, 0.7);
+    --lightest-grey: rgb(250, 250, 250);
+    --primary-900: #082c5c;
+    --primary-800: #0e4185;
+    --primary-700: #1256ae;
+    --primary-600: #0361ce;
+    --primary-500: #026ee8;
+    --primary-400: #5495f3;
+    --primary-300: #88b9ff;
+    --primary-200: #c4dcff;
+    --primary-100: #dbe9ff;
+    --primary-50: #edf4ff;
+    --primary-25: #f6faff;
+    --dark-grey: var(--grey-700);
+    --grey: var(--grey-500);
+    --grey-border: var(--grey-300);
+    --sidebar-color: var(--grey-50);
+    --sidebar-hover: var(--grey-200);
+    --surface-hover: var(--grey-50);
+    --surface-active: var(--grey-100);
+    --primary-color: var(--primary-500);
+    --primary-hover: var(--primary-700);
+    --light-blue: var(--primary-25);
+    --blue-border: var(--primary-200);
+    /* The scheme's own tokens too, so core-markup rules (links, inputs, headings) draw light inside the preview. */
+    --dark-admin-bg: #fff;
+    --dark-admin-panel: #fff;
+    --dark-admin-raised: #f6f7f7;
+    --dark-admin-text: #1d2327;
+    --dark-admin-muted: #646970;
+    --dark-admin-border: #8c8f94;
+    --dark-admin-link: #2271b1;
+}
+#frm_style_preview .with_frm_style :is(input:not([type=button]):not([type=submit]):not([type=reset]):not([type=range]):not([type=color]):not([type=file]),textarea,select) {background-color:var(--bg-color);color:var(--text-color);border-color:var(--border-color)}
+#frm_style_preview .with_frm_style :is(h1,h2,h3,h4,h5,h6) {color:var(--title-color)}
+#frm_style_preview .with_frm_style label {color:var(--label-color)}
+
+/* Style editor controls (sidebar only; the preview is restored above). */
+body.wp-admin :is(.frm-style-component .frm-slider-value,.frm-style-class-component .frm-style-class-editor),.formidable_page_formidable-styles .frm-right-panel .frm-style-component.frm-background-image-component button.frm_choose_image_box {background:var(--dark-admin-bg);border-color:var(--dark-admin-border)}
+body.wp-admin :is(.frm-style-component .frm-slider-value,.frm-style-class-component .frm-style-class-editor) :is(input,select) {background-color:transparent;color:var(--dark-admin-text)}
+body.wp-admin .frm-style-component .frm-slider-container {color:var(--dark-admin-text)}
+body.wp-admin :is(.frm-style-component .frm-radio-container,.frm-tabs-wrapper .frm-tabs-navigator) {background:var(--dark-admin-bg)}
+body.wp-admin :is(.frm-style-component .frm-radio-container .frm-radio-active-tracker,.frm-tabs-wrapper .frm-tabs-navigator .frm-active-background,.frm-style-settings-hover) {background:var(--dark-admin-raised)}
+body.wp-admin :is(.frm-style-tabs-wrapper .frm-tabs-navs ul>li:not(.frm-active):hover,.frm-style-component .frm-radio-container input:not(:checked)+label:hover) {background:#3d3d3d}
+body.wp-admin.js .frm-right-panel .control-section.open h3.accordion-section-title {background:var(--dark-admin-raised) !important}
+
+/* Entry status pills (Draft, Spam, Submitted) and Delete Entry: Formidable's dark text colors on pale tints. --error-700 itself stays,
+   because it is also the red button's hover fill under white text. */
+.wp-admin .frm-entry-status-0 {background-color:#24452e;color:#a3d7b6}
+.wp-admin .frm-entry-status-1 {background-color:#3d3420;color:#f5d48a}
+.wp-admin .frm-entry-status-4 {background-color:#4a262a;color:#ff9999}
+body.wp-admin #wpbody .misc-pub-section .frm_delete_entry {color:#ff8a80}
+
+/* Entry edit and new-entry screens draw the form with its style's colors for labels and options; on the admin they follow the scheme. */
+body.wp-admin.frm-admin-page-entries .with_frm_style .frm_scale label,
+body.wp-admin #frm-show-fields :is(.frm_radio,.frm_checkbox,.frm_scale) label {color:var(--dark-admin-text)}
+body.wp-admin.frm-admin-page-entries .with_frm_style {--label-color:var(--dark-admin-text);--check-label-color:var(--dark-admin-text);--title-color:var(--dark-admin-text);--form-desc-color:var(--dark-admin-muted);--description-color:var(--dark-admin-muted)}
+
+/* Reports: Google Charts tables paint white rows inline-styled by class. */
+body.wp-admin .frm_report_box .google-visualization-table-table,
+body.wp-admin .frm_report_box .google-visualization-table-table :is(tr,td,th) {background-color:var(--dark-admin-panel);color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
+body.wp-admin .frm_report_box .google-visualization-table-table :is(.google-visualization-table-tr-odd,.google-visualization-table-tr-odd td) {background-color:var(--dark-admin-raised)}
+body.wp-admin .frm_report_box .google-visualization-table-table :is(.google-visualization-table-tr-over,.google-visualization-table-tr-over td) {background-color:#3d3d3d}
+
+/* Formidable's settings web components hard-code white surfaces inside their shadow DOM, out of this sheet's reach. Their text and borders
+   read Formidable's tokens, which do reach in, so the components get the light values back: a consistent light control. The plain grey ones
+   are then inverted into dark controls (white becomes the scheme's input background, hue-rotate keeps the blue focus ring blue). The color
+   picker is left light, since inverting it would misreport the colors its swatches show. */
+body.wp-admin :is(frm-dropdown-component,frm-border-radius-component,frm-colorpicker-component,frm-range-slider-component,frm-typography-component) {
+    color-scheme: light;
+    --grey-800: #1d2939;
+    --grey-700: #344054;
+    --grey-600: #475467;
+    --grey-500: #667085;
+    --grey-300: #d0d5dd;
+}
+body.wp-admin :is(frm-dropdown-component,frm-border-radius-component,frm-typography-component) {--grey-900:#101828;filter:invert(.9) hue-rotate(180deg)}
+
+/* Views editor chrome around the canvas. */
+body.wp-admin #frm_view_editor_right > .frm-border-b {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+body.wp-admin .frm-listing-details-page-toggles {background:var(--dark-admin-bg)}
+body.wp-admin .frm-listing-details-page-toggle {color:var(--dark-admin-muted)}
+body.wp-admin .frm-listing-details-page-toggle.frm-active-tab {background:var(--dark-admin-raised);color:var(--dark-admin-text)}
+body.wp-admin #frm_view_editor_left.frm-right-panel .accordion-section.open .accordion-section-title,
+body.wp-admin #frm_view_editor_left.frm-right-panel .accordion-section-title:hover {background-color:var(--dark-admin-raised);color:var(--dark-admin-text)}
+
+/* Views editor: text Formidable hard-codes in a dark ink. The welcome modal's title and description carry it inline (from welcome.js). */
+body.wp-admin #frm_view_editor_left label.frm-disabled-label {color:rgba(227,227,227,.45)}
+body.wp-admin .frm-views-layout-template-option > div:last-child {color:var(--dark-admin-muted)}
+body.wp-admin #frm_views_editor_welcome_modal .frm_modal_content div[style*="color"] {color:var(--dark-admin-muted) !important}
+body.wp-admin #frm_views_editor_welcome_modal .frm_modal_content div[style*="font-size: 24px"] {color:var(--dark-admin-text) !important}
+
+/* Utility class meant as a dark bar (e.g. the welcome checklist header): the flipped token would make it light under white text. */
+.wp-admin .frm-bg-grey-800 {background-color:#101010}
+.wp-admin .frm-meta-tag.frm-boost-pill {background-color:#3d2a20;color:#ffb38f}
+
+/* Views upsell (styles printed inline on the page). */
+.wp-admin :is(.frm-views-feature,.frm-views-review) {background-color:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
+.wp-admin .frm-views-feature__desc {color:var(--dark-admin-muted)}
+
+/* SMTP page (styles printed inline by Formidable, with ID selectors). */
+.wp-admin #frm-admin-smtp .step {background-color:var(--dark-admin-bg);border-color:var(--dark-admin-border)}
+.wp-admin #frm-admin-smtp .step div {background-color:var(--dark-admin-panel);border-left-color:var(--dark-admin-border)}
+.wp-admin #frm-admin-smtp .top p,.wp-admin #frm-admin-smtp .screenshot li,.wp-admin #frm-admin-smtp .step p {color:var(--dark-admin-muted)}
+.wp-admin #frm-admin-smtp .grey {background:var(--dark-admin-bg) !important;border-color:var(--dark-admin-border) !important;color:var(--dark-admin-muted) !important}
+
+/* Modal backdrop: Formidable dims with a mid grey token, which washes a dark page out; darken instead. */
+body.wp-admin .ui-widget-overlay {background:#000}
+
+/* Settings section navigation: inactive items are plain text in Formidable (the scheme's link rule would turn them all blue). */
+.wp-admin .frm-category-tabs>li:not(.active) a {color:var(--dark-admin-text)}

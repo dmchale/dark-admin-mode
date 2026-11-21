@@ -28,10 +28,12 @@ const PLUGIN_FILE = __FILE__;
 
 require_once __DIR__ . '/includes/class-color-scheme.php';
 require_once __DIR__ . '/includes/class-user-preference.php';
+require_once __DIR__ . '/includes/class-integrations.php';
 require_once __DIR__ . '/includes/class-updater.php';
 
 Color_Scheme::register();
 User_Preference::register();
+Integrations::register();
 Updater::register();
 
 register_activation_hook( __FILE__, array( User_Preference::class, 'activate' ) );
