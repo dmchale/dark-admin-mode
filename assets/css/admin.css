@@ -126,6 +126,21 @@ html, body.wp-admin, #wpwrap, #wpcontent, #wpbody {background:var(--dark-admin-b
 /* Welcome panel: core gives the column row its own white background and light border. */
 .wp-admin .welcome-panel .welcome-panel-column-container {background:var(--dark-admin-panel);border-color:var(--dark-admin-border)}
 
+/* Updates screen: core paints each plugin/theme row white (`.plugins tr`, the tbody's class). */
+.wp-admin .updates-table tbody tr {background:transparent}
+/* Text in list tables (e.g. the update rows' plugin details) has core's own near-black color: take the cell's. */
+.wp-admin .widefat :is(ol,p,ul) {color:inherit}
+
+/* About, Credits, Freedoms, Privacy and Get Involved: core paints the page white and colors the rest through tokens on
+   .about__container. The release art (--background, --accent-*) stays as core draws it. */
+body.wp-admin:is(.about-php,.credits-php,.freedoms-php,.privacy-php,.contribute-php) #wpcontent {background:var(--dark-admin-bg)}
+.wp-admin .about__container {--subtle-background:var(--dark-admin-panel);--text:var(--dark-admin-text);--accent-3:var(--dark-admin-raised);--nav-background:var(--dark-admin-panel)}
+/* The title sits on the release art; the tabs are painted by the panel rule's heavy :is(). Both anchor on #wpbody to win (as the notice accents do). */
+#wpbody .about__header-title h1 {color:var(--text-light)}
+#wpbody .about__header-navigation .nav-tab {background:transparent;border-color:transparent;color:inherit}
+#wpbody .about__header-navigation .nav-tab:is(:hover,:active) {background-color:var(--nav-current);color:var(--text-light)}
+#wpbody .about__header-navigation .nav-tab-active:not(:hover,:active) {color:var(--dark-admin-link);border-color:var(--dark-admin-link)}
+
 /* Site Health and privacy accordions, including keyboard/expanded states. */
 .wp-admin :is(.health-check-accordion-trigger,.privacy-settings-accordion-trigger,.health-check-accordion-panel,.privacy-settings-accordion-panel) {background:var(--dark-admin-panel);color:var(--dark-admin-text);border-color:var(--dark-admin-border)}
 .wp-admin :is(.health-check-accordion-trigger,.privacy-settings-accordion-trigger):is(:hover,:focus,:active) {background:var(--dark-admin-raised);color:var(--dark-admin-text)}
