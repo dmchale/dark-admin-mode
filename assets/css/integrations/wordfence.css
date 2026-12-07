@@ -3322,3 +3322,13 @@
 
 /* All Options search (Vue Multiselect): colored through its --ms-* tokens, which Wordfence sets on .multiselect. */
 :where(body.wp-admin) .multiselect {--ms-bg:var(--dark-admin-bg);--ms-bg-disabled:var(--dark-admin-raised);--ms-border-color:var(--dark-admin-border);--ms-dropdown-bg:var(--dark-admin-panel);--ms-dropdown-border-color:var(--dark-admin-border);--ms-placeholder-color:var(--dark-admin-muted);--ms-caret-color:var(--dark-admin-muted);--ms-clear-color:var(--dark-admin-muted);--ms-clear-color-hover:var(--dark-admin-text);--ms-empty-color:var(--dark-admin-muted);--ms-option-color-pointed:var(--dark-admin-text);--ms-option-bg-pointed:var(--dark-admin-raised);--ms-option-bg-disabled:var(--dark-admin-panel);--ms-option-color-disabled:#6b6b6b;--ms-group-label-bg:var(--dark-admin-raised);--ms-group-label-color:var(--dark-admin-text);--ms-group-label-bg-pointed:#3c3c3c;--ms-group-label-color-pointed:var(--dark-admin-text);--ms-tag-bg:#1e3a52;--ms-tag-color:var(--dark-admin-text);--ms-tag-border-color:var(--dark-admin-link);color:var(--dark-admin-text)}
+
+/* Scan stages with warnings or turned off: Wordfence paints the icon box white in a background shorthand the remap skips. */
+:where(body.wp-admin) .wf-scanner-progress>.wf-scan-step>.wf-scan-step-icon>:is(.wf-scan-step-complete-warning,.wf-scan-step-disabled),
+:where(body.wp-admin) :is(.wf-step-complete-warning,.wf-step-disabled) {background-color:var(--dark-admin-panel)}
+/* The progress line's ends: white half-gradients hide the line beyond the first and last stage. */
+:where(body.wp-admin) .wf-scanner-progress>.wf-scan-step:first-of-type {background-image:linear-gradient(90deg,var(--dark-admin-panel) 0% 50%,transparent 51% 100%)}
+:where(body.wp-admin) .wf-scanner-progress>.wf-scan-step:last-of-type {background-image:linear-gradient(90deg,transparent 0% 49%,var(--dark-admin-panel) 50% 100%)}
+
+/* Tour pointers: Wordfence empties core's header icon, but its white disc stays (unseen on Wordfence's own white header). */
+:where(body.wp-admin) .wf-tour-pointer>.wp-pointer-content>h3::before {background:transparent}

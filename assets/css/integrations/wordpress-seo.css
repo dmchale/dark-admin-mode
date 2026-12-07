@@ -417,6 +417,14 @@ body.wp-admin .yst-root .yst-table-button.yst-button--tertiary:hover {color:rgb(
 body.wp-admin .yst-root .yst-success-message {color:var(--dark-admin-muted)}
 body.wp-admin .yst-root .yst-success-message.yst-success-message-add .yst-success-icon {color:rgb(74 222 128/var(--tw-text-opacity,1))}
 body.wp-admin .yst-root .yst-success-message.yst-success-message-remove .yst-success-icon {color:rgb(239 68 68/var(--tw-text-opacity,1))}
+body.wp-admin [class=yst-root] div.styles-module__modalContainer--DyT0w,
+body.wp-admin [class=yst-root] div.styles-module__modalContainer--DyT0w div.styles-module__modalContent--uxbqo .styles-module__fadeOut--O2ZCu:before {background-color:var(--dark-admin-panel)}
+body.wp-admin [class=yst-root] div.styles-module__modalContainer--DyT0w h1 {border-color:#4a4a4a}
+body.wp-admin [class=yst-root] .styles-module__buttonArea--I6ND0 {border-color:#4a4a4a;background-color:var(--dark-admin-panel)}
+body.wp-admin [class=yst-root] span.styles-module__badge--rMVjT,
+body.wp-admin [class=yst-root] div.styles-module__modal--CWdoh .styles-module__modalContainer--RcX43 {background-color:var(--dark-admin-panel)}
+body.wp-admin [class=yst-root] div.styles-module__modal--CWdoh .styles-module__modalContainer--RcX43 [class=yst-modal__close] button svg {color:var(--dark-admin-muted)}
+body.wp-admin [class=yst-root] textarea.styles-module__field--n9Twu {background-color:var(--dark-admin-raised)}
 body.wp-admin .yst-divide-slate-200>:not([hidden])~:not([hidden]) {border-color:#4a4a4a !important}
 body.wp-admin .yst-border-slate-100 {border-color:#3a3a3a !important}
 body.wp-admin .yst-border-slate-200,
@@ -556,3 +564,9 @@ body.wp-admin a.yst-button--primary {color:#fff}
 /* Links inside Yoast's pale colored alerts take the alert's own text color. */
 body.wp-admin .yst-alert a {color:inherit}
 body.wp-admin .yst-alert--info .yst-alert__message {color:#1e40af}
+/* Upsell buttons that also carry a slate text utility (Integrations cards): the remap turns it light, but on the yellow fill they keep Yoast's dark text. */
+body.wp-admin .yst-button--upsell[class*="yst-text-slate-"] {color:#1e293b !important}
+/* Bulk editor: replacement-variable chips in the SEO title and meta description columns. */
+body.wp-admin .yst-replacevar__mention {background-color:var(--dark-admin-raised);color:var(--dark-admin-text)}
+/* Wincher dashboard widget: Yoast's yellow warning box becomes a dark box with a warning-colored edge, like core's warning notices. */
+body.wp-admin .wincher-performance-report-alert {background-color:var(--dark-admin-raised);border-color:#edc86b;color:var(--dark-admin-text)}
