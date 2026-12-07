@@ -83,7 +83,8 @@ final class Integrations {
 		 *
 		 * @param array<string, string> $integrations Active supported plugins, as slug => name.
 		 */
-		$integrations = apply_filters( 'dark_admin_mode_integrations', $integrations );
+		// Prefixed with the plugin slug. Plugin Check infers prefixes only from global declarations, and all code here is namespaced.
+		$integrations = apply_filters( 'dark_admin_mode_integrations', $integrations ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 		// Only slugs we ship a stylesheet for.
 		return array_filter(

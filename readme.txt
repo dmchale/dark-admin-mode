@@ -4,7 +4,7 @@ Tags: dark mode, admin, color scheme, dashboard, accessibility
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,13 @@ Make sure that plugin is on its latest version; only the latest release is suppo
 No. Once selected it is always dark.
 
 == Changelog ==
+
+= 1.2.0 =
+* Supported plugins get their own styling: Formidable Forms (Lite, Pro and the Views add-on), Advanced Custom Fields (free and PRO), Yoast SEO, Disable Comments, NinjaFirewall (WP Edition), NinjaScanner and Wordfence Security.
+* Each supported plugin's styling is on by default. Turn it off for yourself under Users → Profile → Dark Admin Mode plugin styles, or for a whole site with the `dark_admin_mode_integrations` filter.
+* Dark About, Credits, Freedoms, Privacy and Get Involved pages.
+* Dashboard → Updates: dark plugin and theme rows with readable details.
+* Dark classic editor (TinyMCE) toolbar and menus, color picker button, Publish box action bar and admin pointers (feature tours); readable links in older-style notices.
 
 = 1.1.2 =
 * Admin notices keep their colored edges again (success, warning, error, info).
