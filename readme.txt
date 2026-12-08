@@ -4,7 +4,7 @@ Tags: dark mode, admin, color scheme, dashboard, accessibility
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,9 @@ Make sure that plugin is on its latest version; only the latest release is suppo
 No. Once selected it is always dark.
 
 == Changelog ==
+
+= 1.2.1 =
+* Plugin updates: the "More details." toggle after each updated plugin is readable.
 
 = 1.2.0 =
 * Supported plugins get their own styling: Formidable Forms (Lite, Pro and the Views add-on), Advanced Custom Fields (free and PRO), Yoast SEO, Disable Comments, NinjaFirewall (WP Edition), NinjaScanner and Wordfence Security.

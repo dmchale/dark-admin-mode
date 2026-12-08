@@ -91,7 +91,8 @@ html, body.wp-admin, #wpwrap, #wpcontent, #wpbody {background:var(--dark-admin-b
 .wp-admin .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus) {color:var(--dark-admin-text)}
 /* Core's legacy notice markup (div.error / div.updated without .notice) gets its own near-black paragraph color. */
 .wp-admin :is(.notice,div.error,div.updated) p {color:inherit}
-.wp-admin :is(.notice,div.error,div.updated) a {color:var(--dark-admin-link)}
+/* Link-style buttons in notices, e.g. "More details." after each plugin update: core's blue is under 4.5:1 on the panel. */
+.wp-admin :is(.notice,div.error,div.updated) :is(a,.button-link:not(.button-link-delete)) {color:var(--dark-admin-link)}
 .wp-admin .button.button-link-delete {color:#ff9999;border-color:#ff9999}
 .wp-admin #dashboard-widgets :is(.no-activity p,.community-events-footer,.event-info-inner,.event-city,.event-date,.event-time),.wp-admin .subsubsub a .count {color:var(--dark-admin-muted)}
 .wp-admin .community-events-location-edit {color:var(--dark-admin-link)}
